@@ -34,6 +34,61 @@ body {
   z-index:0;
 }
 
+/* FOTOGRAFÍAS FLOTANTES DEL FONDO */
+#floating-photos {
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+
+.floating-photo {
+  position:absolute;
+  width:clamp(110px,16vw,190px);
+  padding:9px 9px 25px;
+  background:rgba(255,252,247,.72);
+  border:1px solid rgba(231,201,197,.7);
+  border-radius:5px;
+  box-shadow:0 8px 25px rgba(89,59,64,.10);
+  opacity:.22;
+  animation:photoFloat 9s ease-in-out infinite;
+}
+
+.floating-photo img {
+  display:block;
+  width:100%;
+  height:clamp(115px,16vw,190px);
+  object-fit:cover;
+  border-radius:2px;
+}
+
+.floating-photo span {
+  display:block;
+  text-align:center;
+  font:10px Georgia,serif;
+  color:var(--wine);
+  margin-top:7px;
+}
+
+.photo-one {
+  left:3%;
+  top:30%;
+  transform:rotate(-9deg);
+}
+
+.photo-two {
+  right:3%;
+  top:48%;
+  transform:rotate(8deg);
+  animation-delay:-4s;
+}
+
+@keyframes photoFloat {
+  0%,100% { margin-top:0; }
+  50% { margin-top:-14px; }
+}
+
 .sparkle {
   position:absolute;
   bottom:-35px;
@@ -84,6 +139,17 @@ h1 {
   font:12px Arial,sans-serif;
   color:#956b70;
   margin-top:18px;
+}
+
+/* AVISO DIARIO DISCRETO */
+.daily-notice {
+  max-width:520px;
+  margin:13px auto 0;
+  padding:0 12px;
+  color:#956b70;
+  font:12px/1.6 Arial,sans-serif;
+  font-style:italic;
+  opacity:.95;
 }
 
 .secret-badge {
@@ -379,10 +445,36 @@ footer {
   .photo-collage { gap:7px; }
   .photo-collage img { height:150px; }
   .photo-collage img:nth-child(3n) { height:180px; }
+
+  .floating-photo {
+    width:95px;
+    padding:5px 5px 17px;
+    opacity:.13;
+  }
+
+  .floating-photo img {
+    height:105px;
+  }
+
+  .photo-one {
+    left:-18px;
+    top:38%;
+  }
+
+  .photo-two {
+    right:-18px;
+    top:62%;
+  }
+
+  .daily-notice {
+    font-size:11px;
+    max-width:340px;
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
   .sparkle { animation:none; display:none; }
+  .floating-photo { animation:none; }
 }
 </style>
 </head>
@@ -391,11 +483,30 @@ footer {
 
 <div id="animated-bg" aria-hidden="true"></div>
 
+<!-- FOTOGRAFÍAS EN EL FONDO -->
+<div id="floating-photos" aria-hidden="true">
+  <div class="floating-photo photo-one">
+    <img src="https://i.imgur.com/Ohgb5ey.png" alt="">
+    <span>♡</span>
+  </div>
+
+  <div class="floating-photo photo-two">
+    <img src="https://i.imgur.com/4xu5SUO.jpg"
+         alt=""
+         onerror="this.onerror=null;this.src='https://i.imgur.com/4xu5SUO.png'">
+    <span>Un recuerdo bonito ♡</span>
+  </div>
+</div>
+
 <header>
   <div class="eyebrow">Diciembre · para mi persona favorita</div>
   <h1>24 días contigo ♡</h1>
   <p class="subtitle">Un diciembre, 24 pequeñas sorpresas y un montón de razones por las que me encanta compartir la vida contigo.</p>
   <div class="note">Abre una ventanita cada día. Hay algo esperándote. ✨</div>
+
+  <!-- AVISO QUE CAMBIA AUTOMÁTICAMENTE CADA DÍA -->
+  <div class="daily-notice" id="dailyNotice"></div>
+
   <div class="secret-badge" id="secretBadge">✨ Vista previa secreta activada (24 días visibles)</div>
 </header>
 
@@ -426,6 +537,51 @@ footer {
 
 <script>
 /* =================================
+   AVISO DIARIO
+================================= */
+
+const dailyMessages = [
+  "Quería dejarte un pequeño recordatorio: espero que hoy tengas un día bonito. Te mando un abrazo enorme. ♡",
+  "Aunque hoy cada uno tenga sus cosas, siempre hay un momentito para recordarte lo especial que eres para mí. ♡",
+  "Espero que estés teniendo un día bonito, mi niña. No olvides sonreír y cuidar mucho de ti. 🐝",
+  "Paso por aquí para dejarte un recordatorio pequeñito: te quiero muchísimo. ♡",
+  "Ojalá hoy encuentres algún motivo para sonreír. Y si no, recuerda que aquí tienes a alguien que te quiere mucho.",
+  "Hoy quizá no haya podido aparecer por aquí tan temprano, pero no quería dejar pasar el día sin recordarte que eres muy especial para mí. ♡",
+  "Un pequeño aviso para mi niña: espero que estés bien y que hoy te esté yendo bonito. Te mando muchos besitos. ♡",
+  "No importa cómo vaya tu día, espero que encuentres un ratito para descansar y estar tranquila. Te quiero. ♡",
+  "Solo quería recordarte que eres una personita muy importante para mí. Nunca lo olvides. 🐝",
+  "Espero que hoy te pasen cositas bonitas, mi pequeña honeybee. ♡",
+  "Este es tu recordatorio diario de que alguien está pensando en ti y te quiere muchísimo.",
+  "Que hoy no te falten motivos para sonreír. Cuídate mucho, mi niña. ♡",
+  "Un mensajito para desearte un día tranquilo y bonito. Te mando un abrazo a la distancia.",
+  "Espero que estés disfrutando de este diciembre. Todavía nos quedan muchas sorpresitas por descubrir. ♡",
+  "No olvides lo increíble que eres y lo mucho que vales. Te quiero, mi niña.",
+  "Aquí va tu pequeño recordatorio: incluso en los días ocupados, sigues siendo alguien muy especial para mí. ♡",
+  "Espero que hoy tengas un día lleno de cosas bonitas. Y si no sale como esperabas, mañana será otra oportunidad.",
+  "Te mando un abrazo enorme, de esos que duran mucho y hacen que todo se sienta un poquito mejor. ♡",
+  "Ya falta menos para Navidad. Espero que estos pequeños detalles te estén sacando alguna sonrisa.",
+  "Solo paso a dejarte un poquito de cariño en medio de tu día. Te quiero muchísimo. 🐝",
+  "Ojalá hoy puedas hacer algo que te haga feliz. También mereces dedicarte tiempo a ti.",
+  "Un recordatorio: me encanta compartir momentos contigo y todavía quiero crear muchísimos más. ♡",
+  "Ya casi llegamos al final de este pequeño calendario. Gracias por abrir cada ventanita y compartirlo conmigo.",
+  "Gracias por llegar hasta aquí, mi niña. Espero que cada pequeño detalle te haya recordado cuánto te quiero. Feliz Navidad adelantada. ♡"
+];
+
+function updateDailyNotice() {
+  const today = new Date();
+  const notice = document.getElementById("dailyNotice");
+
+  if (today.getMonth() === 11 && today.getDate() >= 1 && today.getDate() <= 24) {
+    notice.textContent = "♡ " + dailyMessages[today.getDate() - 1];
+  } else {
+    notice.textContent = "♡ Un pequeño recordatorio para ti: espero que hoy tengas un día bonito.";
+  }
+}
+
+updateDailyNotice();
+
+
+/* =================================
    FOTOGRAFÍAS
 ================================= */
 
@@ -445,6 +601,7 @@ const photoFlowers="https://i.imgur.com/4xu5SUO.jpg";
 const extraDay19="";
 
 let unlockAll=false;
+
 
 /* =================================
    MÚSICA DE FONDO: SNOWMAN - SIA
