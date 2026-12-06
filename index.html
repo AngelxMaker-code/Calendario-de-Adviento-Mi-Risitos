@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -25,7 +26,6 @@ body {
   overflow-x:hidden;
 }
 
-/* FONDO ANIMADO */
 #animated-bg {
   position:fixed;
   inset:0;
@@ -45,19 +45,12 @@ body {
 }
 
 @keyframes floatUp {
-  0% {
-    transform:translateY(0) rotate(0deg) scale(.7);
-    opacity:0;
-  }
+  0% { transform:translateY(0) rotate(0deg) scale(.7); opacity:0; }
   15% { opacity:.65; }
   85% { opacity:.55; }
-  100% {
-    transform:translateY(-110vh) rotate(180deg) scale(1.2);
-    opacity:0;
-  }
+  100% { transform:translateY(-110vh) rotate(180deg) scale(1.2); opacity:0; }
 }
 
-/* CONTENIDO */
 header {
   text-align:center;
   padding:42px 18px 24px;
@@ -145,12 +138,8 @@ h1 {
   filter:grayscale(.25);
 }
 
-.day .number {
-  font:bold 28px Arial,sans-serif;
-}
-
+.day .number { font:bold 28px Arial,sans-serif; }
 .day .symbol { font-size:19px; }
-
 .day .caption {
   font:11px Arial,sans-serif;
   letter-spacing:1px;
@@ -172,12 +161,8 @@ footer {
   z-index:1;
 }
 
-#secretHeart {
-  cursor:pointer;
-  user-select:none;
-}
+#secretHeart { cursor:pointer; user-select:none; }
 
-/* MÚSICA OPCIONAL */
 .music-container {
   width:min(280px,90vw);
   margin:16px auto 0;
@@ -205,10 +190,7 @@ footer {
   transform:translateY(-2px);
 }
 
-#musicButton:disabled {
-  opacity:.6;
-  cursor:wait;
-}
+#musicButton:disabled { opacity:.6; cursor:wait; }
 
 .music-caption {
   margin-top:7px;
@@ -216,7 +198,6 @@ footer {
   font:11px Arial,sans-serif;
 }
 
-/* EL REPRODUCTOR SOLO APARECE CUANDO ELLA LO ACTIVA */
 #snowmanPlayer {
   display:none;
   width:200px;
@@ -226,9 +207,7 @@ footer {
   overflow:hidden;
 }
 
-#snowmanPlayer.visible {
-  display:block;
-}
+#snowmanPlayer.visible { display:block; }
 
 #snowmanPlayer iframe {
   display:block;
@@ -237,7 +216,6 @@ footer {
   border:0;
 }
 
-/* MODAL */
 .modal {
   display:none;
   position:fixed;
@@ -305,10 +283,38 @@ footer {
   margin:12px 0;
 }
 
-.audio-box {
-  width:100%;
-  margin:12px 0;
+.photo-collage {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin:16px 0;
 }
+
+.photo-collage img {
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  border-radius:13px;
+  border:2px solid #fff;
+  box-shadow:0 4px 12px #8b536022;
+}
+
+.photo-collage img:nth-child(3n) {
+  height:230px;
+}
+
+.baby-photo,
+.flower-photo {
+  width:100%;
+  max-height:340px;
+  object-fit:cover;
+  border-radius:16px;
+  margin:14px 0;
+  border:3px solid #fff;
+  box-shadow:0 5px 18px #8b536022;
+}
+
+.audio-box { width:100%; margin:12px 0; }
 
 .action {
   display:inline-block;
@@ -346,22 +352,9 @@ footer {
   text-align:left;
 }
 
-.song-info {
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-}
-
-.song-title {
-  color:var(--wine);
-  font-weight:bold;
-  font-size:14px;
-}
-
-.song-artist {
-  font:11px Arial,sans-serif;
-  color:#956b70;
-}
+.song-info { display:flex; flex-direction:column; gap:4px; }
+.song-title { color:var(--wine); font-weight:bold; font-size:14px; }
+.song-artist { font:11px Arial,sans-serif; color:#956b70; }
 
 .song .action {
   margin:0;
@@ -377,37 +370,25 @@ footer {
 }
 
 @media(max-width:560px) {
-  .grid {
-    grid-template-columns:repeat(3,1fr);
-    gap:9px;
-  }
-
+  .grid { grid-template-columns:repeat(3,1fr); gap:9px; }
   .day { min-height:100px; }
-
   .day .number { font-size:24px; }
-
   .paper { padding:28px 19px; }
-
-  .song {
-    align-items:flex-start;
-    flex-direction:column;
-  }
-
+  .song { align-items:flex-start; flex-direction:column; }
   .song .action { align-self:flex-start; }
+  .photo-collage { gap:7px; }
+  .photo-collage img { height:150px; }
+  .photo-collage img:nth-child(3n) { height:180px; }
 }
 
 @media(prefers-reduced-motion:reduce) {
-  .sparkle {
-    animation:none;
-    display:none;
-  }
+  .sparkle { animation:none; display:none; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- FONDO ANIMADO -->
 <div id="animated-bg" aria-hidden="true"></div>
 
 <header>
@@ -424,15 +405,11 @@ footer {
   Con cariño, para mi pequeña honeybee.
   <span id="secretHeart" title="♡">♡</span>
 
-  <!-- MÚSICA OPCIONAL -->
   <div class="music-container">
     <button id="musicButton" type="button" disabled>
       Preparando música... ♫
     </button>
-
     <div class="music-caption">Snowman · Sia ♡</div>
-
-    <!-- El reproductor aparece cuando ella toca el botón -->
     <div id="snowmanPlayer"></div>
   </div>
 </footer>
@@ -448,9 +425,25 @@ footer {
 </div>
 
 <script>
+/* =================================
+   FOTOGRAFÍAS
+================================= */
+
 const photoDay3="https://i.imgur.com/Ohgb5ey.png";
-const photoDay6="";
+
+const photoDay6=[
+  "https://i.imgur.com/KEJsdbf.jpg",
+  "https://i.imgur.com/NIy9S7n.jpg",
+  "https://i.imgur.com/2FfYZeH.jpg",
+  "https://i.imgur.com/DNnzYD8.jpg",
+  "https://i.imgur.com/rOwCQSF.jpg",
+  "https://i.imgur.com/pRcjXvz.jpg"
+];
+
+const photoBaby="https://i.imgur.com/XbGtrJ3.jpg";
+const photoFlowers="https://i.imgur.com/4xu5SUO.jpg";
 const extraDay19="";
+
 let unlockAll=false;
 
 /* =================================
@@ -463,14 +456,11 @@ let snowmanReady=false;
 const musicButton=document.getElementById("musicButton");
 const playerContainer=document.getElementById("snowmanPlayer");
 
-/* Se llama cuando YouTube termina de cargar su API */
 window.onYouTubeIframeAPIReady=function(){
-
   snowmanPlayer=new YT.Player("snowmanPlayer",{
     width:"200",
     height:"200",
     videoId:"jzv-VC9kcXA",
-
     playerVars:{
       playsinline:1,
       controls:1,
@@ -478,31 +468,23 @@ window.onYouTubeIframeAPIReady=function(){
       playlist:"jzv-VC9kcXA",
       rel:0
     },
-
     events:{
       onReady:function(){
         snowmanReady=true;
-
         musicButton.disabled=false;
         musicButton.textContent="♫ ¿Quieres música mientras lees?";
-
         snowmanPlayer.setVolume(20);
       },
-
       onStateChange:function(event){
-
         if(event.data===YT.PlayerState.PLAYING){
           musicButton.textContent="♫ Pausar música";
-        }
-
-        else if(
+        }else if(
           event.data===YT.PlayerState.PAUSED ||
           event.data===YT.PlayerState.ENDED
         ){
           musicButton.textContent="♫ Reproducir música";
         }
       },
-
       onError:function(){
         musicButton.disabled=false;
         musicButton.textContent="No se pudo cargar la música ♡";
@@ -511,10 +493,8 @@ window.onYouTubeIframeAPIReady=function(){
   });
 };
 
-/* Ella decide cuándo reproducir o pausar */
 musicButton.addEventListener("click",function(){
-
-  if(!snowmanReady || !snowmanPlayer) return;
+  if(!snowmanReady || !snowmanPlayer)return;
 
   const currentState=snowmanPlayer.getPlayerState();
 
@@ -527,9 +507,7 @@ musicButton.addEventListener("click",function(){
   }
 });
 
-/* Pausar Snowman cuando abre una canción del día 4 */
 function pauseBackgroundMusic(){
-
   if(
     snowmanReady &&
     snowmanPlayer &&
@@ -539,7 +517,6 @@ function pauseBackgroundMusic(){
   }
 }
 
-/* Cargar la API oficial de YouTube */
 const youtubeScript=document.createElement("script");
 youtubeScript.src="https://www.youtube.com/iframe_api";
 document.head.appendChild(youtubeScript);
@@ -569,31 +546,11 @@ for(let i=0;i<24;i++){
 ================================= */
 
 const songs=[
-  {
-    title:"Someday",
-    artist:"Zombies",
-    url:"https://www.youtube.com/watch?v=3yy-dKTmyOo"
-  },
-  {
-    title:"There's Nothing Holdin' Me Back",
-    artist:"Shawn Mendes",
-    url:"https://www.youtube.com/watch?v=dT2owtxkU8k"
-  },
-  {
-    title:"Ameri",
-    artist:"Duki",
-    url:"https://www.youtube.com/watch?v=G-H7OS_Mrc8"
-  },
-  {
-    title:"Buscarte Lejos",
-    artist:"Duki",
-    url:"https://www.youtube.com/watch?v=nHVdEWooBoQ"
-  },
-  {
-    title:"Gone, Gone, Gone",
-    artist:"Phillip Phillips",
-    url:"https://www.youtube.com/results?search_query=Phillip+Phillips+Gone+Gone+Gone"
-  }
+  {title:"Someday",artist:"Zombies",url:"https://www.youtube.com/watch?v=3yy-dKTmyOo"},
+  {title:"There's Nothing Holdin' Me Back",artist:"Shawn Mendes",url:"https://www.youtube.com/watch?v=dT2owtxkU8k"},
+  {title:"Ameri",artist:"Duki",url:"https://www.youtube.com/watch?v=G-H7OS_Mrc8"},
+  {title:"Buscarte Lejos",artist:"Duki",url:"https://www.youtube.com/watch?v=nHVdEWooBoQ"},
+  {title:"Gone, Gone, Gone",artist:"Phillip Phillips",url:"https://www.youtube.com/results?search_query=Phillip+Phillips+Gone+Gone+Gone"}
 ];
 
 
@@ -644,8 +601,9 @@ Porque cada día tiene un pedacito de mí para ti. 🐝♡`
     type:"photo6"
   },
   {
-    title:"Lo que admiro de ti",
-    text:"Admiro muchísimo tu forma de ser, tu sensibilidad, tu fuerza y esa personalidad que te hace irrepetible. Me inspira verte crecer y perseguir tus sueños, y me alegra poder acompañarte mientras avanzas hacia todo lo que deseas lograr."
+    title:"Mi pequeña duendecilla ♡",
+    text:"Hoy encontré una pequeña fotografía que merece su propio espacio. 🥹\n\nMira nada más a esa pequeñita. ¿Quién diría que algún día se convertiría en la niña que tanto quiero?\n\nMe da muchísima ternura imaginar todas las travesuras que habrás hecho. Seguramente ya tenías esa chispa, esas ocurrencias y esa personalidad tan tuya.\n\nMi pequeña duendecilla, ojalá nunca pierdas esa parte de ti que te hace tan especial. Y aunque hayas crecido, siempre voy a encontrar adorable a esa pequeñita de la fotografía.\n\nTe amo muchísimo, mi niña. ♡",
+    type:"baby"
   },
   {
     title:"Vale por un abrazo",
@@ -681,7 +639,8 @@ Porque cada día tiene un pedacito de mí para ti. 🐝♡`
   },
   {
     title:"Nuestro próximo recuerdo",
-    text:"Propuesta para crear un nuevo recuerdo juntos: [escribe aquí una idea sencilla].\n\nCada recuerdo nuevo es una página más de nuestra historia."
+    text:"¿Te acuerdas de este momento? 🌷\n\nEsta fotografía me recuerda aquella vez que te di unas flores al terminar el colegio. Quería tener un detalle contigo y verte sonreír.\n\nPuede parecer un momento sencillo, pero para mí tiene un significado muy bonito. Me gusta poder recordar esos pequeños detalles y pensar en todos los que todavía nos quedan por vivir.\n\nY espero que esta no sea la última vez que llegue con flores para ti, mi niña. ♡",
+    type:"flowers"
   },
   {
     title:"Un reto de hoy",
@@ -740,7 +699,6 @@ const secretHeart=document.getElementById("secretHeart");
 
 function renderCalendar(){
   calendar.innerHTML="";
-
   const today=new Date();
   const currentDay=today.getMonth()===11?today.getDate():0;
 
@@ -751,7 +709,6 @@ function renderCalendar(){
 
     btn.className="day"+(day===24?" special":"");
     btn.disabled=isLocked;
-
     btn.innerHTML=`
       <span class="symbol">${symbols[index]}</span>
       <span class="number">${String(day).padStart(2,"0")}</span>
@@ -791,7 +748,6 @@ let typedBuffer="";
 document.addEventListener("keydown",e=>{
   if(e.key.length===1){
     typedBuffer=(typedBuffer+e.key.toLowerCase()).slice(-secretWord.length);
-
     if(typedBuffer===secretWord){
       typedBuffer="";
       toggleSecretUnlock();
@@ -801,17 +757,46 @@ document.addEventListener("keydown",e=>{
 
 
 /* =================================
-   FOTOS Y CONTENIDO DE LAS SORPRESAS
+   FOTOS Y CONTENIDO
 ================================= */
 
-function appendImageIfValid(container,src,altText){
+function appendImageIfValid(container,src,altText,className="photo"){
   if(!src||!src.trim())return;
 
   const img=document.createElement("img");
-  img.className="photo";
+  img.className=className;
   img.src=src.trim();
   img.alt=altText;
+  img.onerror=function(){
+    this.style.display="none";
+  };
   container.appendChild(img);
+}
+
+function appendPhotoCollage(container,photos){
+  const collage=document.createElement("div");
+  collage.className="photo-collage";
+
+  photos.forEach((src,index)=>{
+    const img=document.createElement("img");
+    img.src=src;
+    img.alt=`Recuerdo ${index+1}`;
+    img.loading="lazy";
+    img.onerror=function(){
+      this.style.display="none";
+    };
+    collage.appendChild(img);
+  });
+
+  container.appendChild(collage);
+}
+
+function appendBabyPhoto(container){
+  appendImageIfValid(container,photoBaby,"Macarena cuando era pequeña","baby-photo");
+}
+
+function appendFlowerPhoto(container){
+  appendImageIfValid(container,photoFlowers,"El día de las flores","flower-photo");
 }
 
 function appendSongs(container){
@@ -842,8 +827,6 @@ function appendSongs(container){
     link.href=song.url;
     link.target="_blank";
     link.rel="noopener noreferrer";
-
-    /* Evita que Snowman suene al mismo tiempo */
     link.addEventListener("click",pauseBackgroundMusic);
 
     box.appendChild(info);
@@ -881,7 +864,15 @@ function openDay(day){
   }
 
   if(item.type==="photo6"){
-    appendImageIfValid(content,photoDay6,"Una foto de nosotros");
+    appendPhotoCollage(content,photoDay6);
+  }
+
+  if(item.type==="baby"){
+    appendBabyPhoto(content);
+  }
+
+  if(item.type==="flowers"){
+    appendFlowerPhoto(content);
   }
 
   if(item.type==="extra19"&&extraDay19.trim()){
