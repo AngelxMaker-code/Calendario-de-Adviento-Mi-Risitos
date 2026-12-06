@@ -177,33 +177,67 @@ footer {
   user-select:none;
 }
 
-/* MÚSICA DE FONDO: PEQUEÑA Y DISCRETA */
-.background-music {
-  width:210px;
-  margin:18px auto 0;
+/* MÚSICA OPCIONAL */
+.music-container {
+  width:min(280px,90vw);
+  margin:16px auto 0;
   padding:10px;
   border:1px solid #e7c9c5;
-  border-radius:14px;
-  background:rgba(255,248,239,.75);
+  border-radius:16px;
+  background:rgba(255,248,239,.78);
   box-shadow:0 4px 12px #8b536018;
   font-style:normal;
 }
 
-.background-music p {
-  margin:0 0 8px;
+#musicButton {
+  border:1px solid var(--gold);
+  background:rgba(255,255,255,.65);
   color:var(--wine);
+  padding:10px 16px;
+  border-radius:25px;
+  cursor:pointer;
   font:12px Arial,sans-serif;
+  transition:.2s;
 }
 
-.background-music iframe {
+#musicButton:hover:not(:disabled) {
+  background:#f5e6e2;
+  transform:translateY(-2px);
+}
+
+#musicButton:disabled {
+  opacity:.6;
+  cursor:wait;
+}
+
+.music-caption {
+  margin-top:7px;
+  color:#956b70;
+  font:11px Arial,sans-serif;
+}
+
+/* EL REPRODUCTOR SOLO APARECE CUANDO ELLA LO ACTIVA */
+#snowmanPlayer {
+  display:none;
+  width:200px;
+  height:200px;
+  margin:12px auto 0;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+#snowmanPlayer.visible {
   display:block;
-  width:190px;
-  height:107px;
-  margin:auto;
-  border:0;
-  border-radius:8px;
 }
 
+#snowmanPlayer iframe {
+  display:block;
+  width:200px;
+  height:200px;
+  border:0;
+}
+
+/* MODAL */
 .modal {
   display:none;
   position:fixed;
@@ -390,17 +424,16 @@ footer {
   Con cariño, para mi pequeña honeybee.
   <span id="secretHeart" title="♡">♡</span>
 
-  <!-- REPRODUCTOR PEQUEÑO DE SNOWMAN -->
-  <div class="background-music">
-    <p>♫ Una canción para acompañarte · Snowman</p>
-    <iframe
-      id="snowmanFrame"
-      src="https://www.youtube.com/embed/jzv-VC9kcXA?enablejsapi=1&playsinline=1&rel=0"
-      title="Snowman - Sia"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allowfullscreen>
-    </iframe>
+  <!-- MÚSICA OPCIONAL -->
+  <div class="music-container">
+    <button id="musicButton" type="button" disabled>
+      Preparando música... ♫
+    </button>
+
+    <div class="music-caption">Snowman · Sia ♡</div>
+
+    <!-- El reproductor aparece cuando ella toca el botón -->
+    <div id="snowmanPlayer"></div>
   </div>
 </footer>
 
@@ -420,21 +453,102 @@ const photoDay6="";
 const extraDay19="";
 let unlockAll=false;
 
-/* CONTROL DE SNOWMAN */
-function pauseBackgroundMusic(){
-  const player=document.getElementById("snowmanFrame");
+/* =================================
+   MÚSICA DE FONDO: SNOWMAN - SIA
+================================= */
 
-  player.contentWindow.postMessage(
-    JSON.stringify({
-      event:"command",
-      func:"pauseVideo",
-      args:[]
-    }),
-    "*"
-  );
+let snowmanPlayer=null;
+let snowmanReady=false;
+
+const musicButton=document.getElementById("musicButton");
+const playerContainer=document.getElementById("snowmanPlayer");
+
+/* Se llama cuando YouTube termina de cargar su API */
+window.onYouTubeIframeAPIReady=function(){
+
+  snowmanPlayer=new YT.Player("snowmanPlayer",{
+    width:"200",
+    height:"200",
+    videoId:"jzv-VC9kcXA",
+
+    playerVars:{
+      playsinline:1,
+      controls:1,
+      loop:1,
+      playlist:"jzv-VC9kcXA",
+      rel:0
+    },
+
+    events:{
+      onReady:function(){
+        snowmanReady=true;
+
+        musicButton.disabled=false;
+        musicButton.textContent="♫ ¿Quieres música mientras lees?";
+
+        snowmanPlayer.setVolume(20);
+      },
+
+      onStateChange:function(event){
+
+        if(event.data===YT.PlayerState.PLAYING){
+          musicButton.textContent="♫ Pausar música";
+        }
+
+        else if(
+          event.data===YT.PlayerState.PAUSED ||
+          event.data===YT.PlayerState.ENDED
+        ){
+          musicButton.textContent="♫ Reproducir música";
+        }
+      },
+
+      onError:function(){
+        musicButton.disabled=false;
+        musicButton.textContent="No se pudo cargar la música ♡";
+      }
+    }
+  });
+};
+
+/* Ella decide cuándo reproducir o pausar */
+musicButton.addEventListener("click",function(){
+
+  if(!snowmanReady || !snowmanPlayer) return;
+
+  const currentState=snowmanPlayer.getPlayerState();
+
+  if(currentState===YT.PlayerState.PLAYING){
+    snowmanPlayer.pauseVideo();
+  }else{
+    playerContainer.classList.add("visible");
+    snowmanPlayer.setVolume(20);
+    snowmanPlayer.playVideo();
+  }
+});
+
+/* Pausar Snowman cuando abre una canción del día 4 */
+function pauseBackgroundMusic(){
+
+  if(
+    snowmanReady &&
+    snowmanPlayer &&
+    snowmanPlayer.getPlayerState()===YT.PlayerState.PLAYING
+  ){
+    snowmanPlayer.pauseVideo();
+  }
 }
 
-/* ANIMACIÓN DEL FONDO */
+/* Cargar la API oficial de YouTube */
+const youtubeScript=document.createElement("script");
+youtubeScript.src="https://www.youtube.com/iframe_api";
+document.head.appendChild(youtubeScript);
+
+
+/* =================================
+   ANIMACIÓN DEL FONDO
+================================= */
+
 const animatedBg=document.getElementById("animated-bg");
 const decorations=["♡","✦","✧","♥","·"];
 
@@ -449,13 +563,43 @@ for(let i=0;i<24;i++){
   animatedBg.appendChild(sparkle);
 }
 
+
+/* =================================
+   CANCIONES DEL DÍA 4
+================================= */
+
 const songs=[
-  {title:"Someday",artist:"Zombies",url:"https://www.youtube.com/watch?v=3yy-dKTmyOo"},
-  {title:"There's Nothing Holdin' Me Back",artist:"Shawn Mendes",url:"https://www.youtube.com/watch?v=dT2owtxkU8k"},
-  {title:"Ameri",artist:"Duki",url:"https://www.youtube.com/watch?v=G-H7OS_Mrc8"},
-  {title:"Buscarte Lejos",artist:"Duki",url:"https://www.youtube.com/watch?v=nHVdEWooBoQ"},
-  {title:"Gone, Gone, Gone",artist:"Phillip Phillips",url:"https://www.youtube.com/results?search_query=Phillip+Phillips+Gone+Gone+Gone"}
+  {
+    title:"Someday",
+    artist:"Zombies",
+    url:"https://www.youtube.com/watch?v=3yy-dKTmyOo"
+  },
+  {
+    title:"There's Nothing Holdin' Me Back",
+    artist:"Shawn Mendes",
+    url:"https://www.youtube.com/watch?v=dT2owtxkU8k"
+  },
+  {
+    title:"Ameri",
+    artist:"Duki",
+    url:"https://www.youtube.com/watch?v=G-H7OS_Mrc8"
+  },
+  {
+    title:"Buscarte Lejos",
+    artist:"Duki",
+    url:"https://www.youtube.com/watch?v=nHVdEWooBoQ"
+  },
+  {
+    title:"Gone, Gone, Gone",
+    artist:"Phillip Phillips",
+    url:"https://www.youtube.com/results?search_query=Phillip+Phillips+Gone+Gone+Gone"
+  }
 ];
+
+
+/* =================================
+   LAS 24 SORPRESAS
+================================= */
 
 const surprises=[
   {
@@ -574,11 +718,21 @@ Porque cada día tiene un pedacito de mí para ti. 🐝♡`
   }
 ];
 
+
+/* =================================
+   SÍMBOLOS DEL CALENDARIO
+================================= */
+
 const symbols=[
   "✦","♡","❄","♪","✧","▧","❀","♡",
   "☾","✦","❀","♡","✉","☆","✧","♡",
   "❄","✦","♡","☾","✧","🎁","☆","♥"
 ];
+
+
+/* =================================
+   CALENDARIO Y DESBLOQUEO SECRETO
+================================= */
 
 const calendar=document.getElementById("calendar");
 const secretBadge=document.getElementById("secretBadge");
@@ -586,6 +740,7 @@ const secretHeart=document.getElementById("secretHeart");
 
 function renderCalendar(){
   calendar.innerHTML="";
+
   const today=new Date();
   const currentDay=today.getMonth()===11?today.getDate():0;
 
@@ -625,7 +780,7 @@ secretHeart.addEventListener("click",()=>{
   if(heartClicks>=5){
     heartClicks=0;
     toggleSecretUnlock();
-  } else {
+  }else{
     clickTimer=setTimeout(()=>{heartClicks=0},1200);
   }
 });
@@ -643,6 +798,11 @@ document.addEventListener("keydown",e=>{
     }
   }
 });
+
+
+/* =================================
+   FOTOS Y CONTENIDO DE LAS SORPRESAS
+================================= */
 
 function appendImageIfValid(container,src,altText){
   if(!src||!src.trim())return;
@@ -683,6 +843,7 @@ function appendSongs(container){
     link.target="_blank";
     link.rel="noopener noreferrer";
 
+    /* Evita que Snowman suene al mismo tiempo */
     link.addEventListener("click",pauseBackgroundMusic);
 
     box.appendChild(info);
@@ -692,6 +853,11 @@ function appendSongs(container){
 
   container.appendChild(playlist);
 }
+
+
+/* =================================
+   ABRIR LOS DÍAS
+================================= */
 
 function openDay(day){
   const item=surprises[day-1];
@@ -706,7 +872,9 @@ function openDay(day){
   p.textContent=item.text;
   content.appendChild(p);
 
-  if(item.type==="song")appendSongs(content);
+  if(item.type==="song"){
+    appendSongs(content);
+  }
 
   if(item.type==="photo3"){
     appendImageIfValid(content,photoDay3,"Un recuerdo especial nuestro");
@@ -725,13 +893,18 @@ function openDay(day){
       audio.controls=true;
       audio.src=cleanVal;
       content.appendChild(audio);
-    } else {
+    }else{
       appendImageIfValid(content,cleanVal,"Un detalle a distancia");
     }
   }
 
   document.getElementById("modal").classList.add("show");
 }
+
+
+/* =================================
+   CERRAR MODAL
+================================= */
 
 function closeModal(){
   document.getElementById("modal").classList.remove("show");
@@ -747,7 +920,10 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Escape")closeModal();
 });
 
+
+/* INICIAR CALENDARIO */
 renderCalendar();
+
 </script>
 </body>
 </html>
