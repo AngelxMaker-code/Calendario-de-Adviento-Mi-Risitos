@@ -5,49 +5,351 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>24 días contigo ♡</title>
+
 <style>
-:root{--wine:#762d43;--rose:#d98e9e;--cream:#fff8ef;--gold:#d8b477;--ink:#593b40}
-*{box-sizing:border-box}
-body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:radial-gradient(circle at top,#fffaf5 0,#f8e8e5 55%,#f1d8d5 100%);min-height:100vh}
-header{text-align:center;padding:42px 18px 24px}
-.eyebrow{letter-spacing:4px;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--wine)}
-h1{font-size:clamp(38px,8vw,68px);font-weight:normal;color:var(--wine);margin:12px 0 8px}
-.subtitle{font-style:italic;font-size:17px;max-width:520px;margin:0 auto;line-height:1.6}
-.note{font:12px Arial,sans-serif;color:#956b70;margin-top:18px}
-.secret-badge{display:none;margin:12px auto 0;padding:5px 12px;border-radius:999px;background:rgba(118,45,67,.1);color:var(--wine);font:11px Arial,sans-serif;width:fit-content}
-.secret-badge.show{display:block}
-.grid{width:min(920px,92vw);margin:16px auto 45px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.day{min-height:116px;border:1px solid #e7c9c5;border-radius:17px;background:rgba(255,252,247,.82);color:var(--wine);box-shadow:0 5px 16px #8b536018;cursor:pointer;transition:.2s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px}
-.day:hover:not(:disabled){transform:translateY(-4px);box-shadow:0 10px 22px #8b53602a}
-.day:disabled{opacity:.48;cursor:not-allowed;filter:grayscale(.25)}
-.day .number{font:bold 28px Arial,sans-serif}
-.day .symbol{font-size:19px}
-.day .caption{font:11px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
-.day.special{background:linear-gradient(145deg,#8d3c53,#64263b);color:#fff7ef;border-color:#8d3c53}
-footer{text-align:center;padding:0 20px 40px;font-style:italic;color:#946d70}
-#secretHeart{cursor:pointer;user-select:none}
-.modal{display:none;position:fixed;inset:0;background:#321a27a8;z-index:5;padding:18px;align-items:center;justify-content:center}
-.modal.show{display:flex}
-.paper{background:var(--cream);border:1px solid #e5c8ad;border-radius:22px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:30px 25px;position:relative;box-shadow:0 20px 70px #220d1b55;text-align:center}
-.close{position:absolute;right:15px;top:12px;border:0;background:none;font-size:25px;color:var(--wine);cursor:pointer}
-.paper .date{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#a36d70}
-.paper h2{font-weight:normal;font-size:32px;color:var(--wine);margin:12px 0}
-.paper p{font-size:17px;line-height:1.7;white-space:pre-line;text-align:left}
-.photo{width:100%;max-height:300px;object-fit:cover;border-radius:14px;margin:12px 0}
-.audio-box{width:100%;margin:12px 0}
-.action{display:inline-block;background:var(--wine);color:white;text-decoration:none;border-radius:30px;padding:12px 20px;margin:8px 4px;font:13px Arial,sans-serif;transition:.2s}
-.action:hover{background:#9a4962;transform:translateY(-2px)}
-.playlist{margin:15px 0;display:flex;flex-direction:column;gap:9px}
-.song{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f5e6e2;border:1px solid #e7c9c5;border-radius:13px;padding:12px;text-align:left}
-.song-info{display:flex;flex-direction:column;gap:4px}
-.song-title{color:var(--wine);font-weight:bold;font-size:14px}
-.song-artist{font:11px Arial,sans-serif;color:#956b70}
-.song .action{margin:0;padding:9px 13px;white-space:nowrap;font-size:11px}
-.small{font:11px Arial,sans-serif;color:#a47d7b;margin-top:20px}
-@media(max-width:560px){.grid{grid-template-columns:repeat(3,1fr);gap:9px}.day{min-height:100px}.day .number{font-size:24px}.paper{padding:28px 19px}.song{align-items:flex-start;flex-direction:column}.song .action{align-self:flex-start}}
+:root {
+  --wine:#762d43;
+  --rose:#d98e9e;
+  --cream:#fff8ef;
+  --gold:#d8b477;
+  --ink:#593b40;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  font-family:Georgia,'Times New Roman',serif;
+  color:var(--ink);
+  background:radial-gradient(circle at top,#fffaf5 0,#f8e8e5 55%,#f1d8d5 100%);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* FONDO ANIMADO */
+#animated-bg {
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+
+.sparkle {
+  position:absolute;
+  bottom:-35px;
+  color:var(--gold);
+  opacity:0;
+  animation:floatUp linear infinite;
+  text-shadow:0 0 10px #d8b477;
+  user-select:none;
+}
+
+@keyframes floatUp {
+  0% {
+    transform:translateY(0) rotate(0deg) scale(.7);
+    opacity:0;
+  }
+  15% { opacity:.65; }
+  85% { opacity:.55; }
+  100% {
+    transform:translateY(-110vh) rotate(180deg) scale(1.2);
+    opacity:0;
+  }
+}
+
+/* CONTENIDO */
+header {
+  text-align:center;
+  padding:42px 18px 24px;
+  position:relative;
+  z-index:1;
+}
+
+.eyebrow {
+  letter-spacing:4px;
+  text-transform:uppercase;
+  font:11px Arial,sans-serif;
+  color:var(--wine);
+}
+
+h1 {
+  font-size:clamp(38px,8vw,68px);
+  font-weight:normal;
+  color:var(--wine);
+  margin:12px 0 8px;
+}
+
+.subtitle {
+  font-style:italic;
+  font-size:17px;
+  max-width:520px;
+  margin:0 auto;
+  line-height:1.6;
+}
+
+.note {
+  font:12px Arial,sans-serif;
+  color:#956b70;
+  margin-top:18px;
+}
+
+.secret-badge {
+  display:none;
+  margin:12px auto 0;
+  padding:5px 12px;
+  border-radius:999px;
+  background:rgba(118,45,67,.1);
+  color:var(--wine);
+  font:11px Arial,sans-serif;
+  width:fit-content;
+}
+
+.secret-badge.show { display:block; }
+
+.grid {
+  width:min(920px,92vw);
+  margin:16px auto 45px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  position:relative;
+  z-index:1;
+}
+
+.day {
+  min-height:116px;
+  border:1px solid #e7c9c5;
+  border-radius:17px;
+  background:rgba(255,252,247,.82);
+  color:var(--wine);
+  box-shadow:0 5px 16px #8b536018;
+  cursor:pointer;
+  transition:.2s;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:10px;
+  backdrop-filter:blur(3px);
+}
+
+.day:hover:not(:disabled) {
+  transform:translateY(-4px);
+  box-shadow:0 10px 22px #8b53602a;
+}
+
+.day:disabled {
+  opacity:.48;
+  cursor:not-allowed;
+  filter:grayscale(.25);
+}
+
+.day .number {
+  font:bold 28px Arial,sans-serif;
+}
+
+.day .symbol { font-size:19px; }
+
+.day .caption {
+  font:11px Arial,sans-serif;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.day.special {
+  background:linear-gradient(145deg,#8d3c53,#64263b);
+  color:#fff7ef;
+  border-color:#8d3c53;
+}
+
+footer {
+  text-align:center;
+  padding:0 20px 40px;
+  font-style:italic;
+  color:#946d70;
+  position:relative;
+  z-index:1;
+}
+
+#secretHeart {
+  cursor:pointer;
+  user-select:none;
+}
+
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#321a27a8;
+  z-index:5;
+  padding:18px;
+  align-items:center;
+  justify-content:center;
+}
+
+.modal.show { display:flex; }
+
+.paper {
+  background:var(--cream);
+  border:1px solid #e5c8ad;
+  border-radius:22px;
+  max-width:520px;
+  width:100%;
+  max-height:88vh;
+  overflow:auto;
+  padding:30px 25px;
+  position:relative;
+  box-shadow:0 20px 70px #220d1b55;
+  text-align:center;
+}
+
+.close {
+  position:absolute;
+  right:15px;
+  top:12px;
+  border:0;
+  background:none;
+  font-size:25px;
+  color:var(--wine);
+  cursor:pointer;
+}
+
+.paper .date {
+  font:11px Arial,sans-serif;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:#a36d70;
+}
+
+.paper h2 {
+  font-weight:normal;
+  font-size:32px;
+  color:var(--wine);
+  margin:12px 0;
+}
+
+.paper p {
+  font-size:17px;
+  line-height:1.7;
+  white-space:pre-line;
+  text-align:left;
+}
+
+.photo {
+  width:100%;
+  max-height:300px;
+  object-fit:cover;
+  border-radius:14px;
+  margin:12px 0;
+}
+
+.audio-box {
+  width:100%;
+  margin:12px 0;
+}
+
+.action {
+  display:inline-block;
+  background:var(--wine);
+  color:white;
+  text-decoration:none;
+  border-radius:30px;
+  padding:12px 20px;
+  margin:8px 4px;
+  font:13px Arial,sans-serif;
+  transition:.2s;
+}
+
+.action:hover {
+  background:#9a4962;
+  transform:translateY(-2px);
+}
+
+.playlist {
+  margin:15px 0;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+
+.song {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  background:#f5e6e2;
+  border:1px solid #e7c9c5;
+  border-radius:13px;
+  padding:12px;
+  text-align:left;
+}
+
+.song-info {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.song-title {
+  color:var(--wine);
+  font-weight:bold;
+  font-size:14px;
+}
+
+.song-artist {
+  font:11px Arial,sans-serif;
+  color:#956b70;
+}
+
+.song .action {
+  margin:0;
+  padding:9px 13px;
+  white-space:nowrap;
+  font-size:11px;
+}
+
+.small {
+  font:11px Arial,sans-serif;
+  color:#a47d7b;
+  margin-top:20px;
+}
+
+@media(max-width:560px) {
+  .grid {
+    grid-template-columns:repeat(3,1fr);
+    gap:9px;
+  }
+
+  .day { min-height:100px; }
+
+  .day .number { font-size:24px; }
+
+  .paper { padding:28px 19px; }
+
+  .song {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .song .action { align-self:flex-start; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .sparkle {
+    animation:none;
+    display:none;
+  }
+}
 </style>
 </head>
+
 <body>
+
+<!-- FONDO ANIMADO -->
+<div id="animated-bg" aria-hidden="true"></div>
+
 <header>
   <div class="eyebrow">Diciembre · para mi persona favorita</div>
   <h1>24 días contigo ♡</h1>
@@ -57,7 +359,11 @@ footer{text-align:center;padding:0 20px 40px;font-style:italic;color:#946d70}
 </header>
 
 <main class="grid" id="calendar"></main>
-<footer>Con cariño, para mi pequeña honeybee. <span id="secretHeart" title="♡">♡</span></footer>
+
+<footer>
+  Con cariño, para mi pequeña honeybee.
+  <span id="secretHeart" title="♡">♡</span>
+</footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="paper">
@@ -75,96 +381,152 @@ const photoDay6="";
 const extraDay19="";
 let unlockAll=false;
 
+/* ANIMACIÓN DEL FONDO */
+const animatedBg=document.getElementById("animated-bg");
+const decorations=["♡","✦","✧","♥","·"];
+
+for(let i=0;i<24;i++){
+  const sparkle=document.createElement("span");
+  sparkle.className="sparkle";
+  sparkle.textContent=decorations[Math.floor(Math.random()*decorations.length)];
+  sparkle.style.left=Math.random()*100+"%";
+  sparkle.style.fontSize=(10+Math.random()*15)+"px";
+  sparkle.style.animationDuration=(12+Math.random()*15)+"s";
+  sparkle.style.animationDelay=(Math.random()*15)+"s";
+  animatedBg.appendChild(sparkle);
+}
+
 const songs=[
-{title:"Someday",artist:"Zombies",url:"https://www.youtube.com/watch?v=3yy-dKTmyOo"},
-{title:"There's Nothing Holdin' Me Back",artist:"Shawn Mendes",url:"https://www.youtube.com/watch?v=dT2owtxkU8k"},
-{title:"Ameri",artist:"Duki",url:"https://www.youtube.com/watch?v=G-H7OS_Mrc8"},
-{title:"Buscarte Lejos",artist:"Duki",url:"https://www.youtube.com/watch?v=nHVdEWooBoQ"},
-{title:"Gone, Gone, Gone",artist:"Phillip Phillips",url:"https://www.youtube.com/results?search_query=Phillip+Phillips+Gone+Gone+Gone"}
+  {title:"Someday",artist:"Zombies",url:"https://www.youtube.com/watch?v=3yy-dKTmyOo"},
+  {title:"There's Nothing Holdin' Me Back",artist:"Shawn Mendes",url:"https://www.youtube.com/watch?v=dT2owtxkU8k"},
+  {title:"Ameri",artist:"Duki",url:"https://www.youtube.com/watch?v=G-H7OS_Mrc8"},
+  {title:"Buscarte Lejos",artist:"Duki",url:"https://www.youtube.com/watch?v=nHVdEWooBoQ"},
+  {title:"Gone, Gone, Gone",artist:"Phillip Phillips",url:"https://www.youtube.com/results?search_query=Phillip+Phillips+Gone+Gone+Gone"}
 ];
 
 const surprises=[
-{title:"Empecemos nuestro diciembre",text:"Mi niña, quería contarte algo. Sé que hoy ya es 1 de diciembre y quizás este regalito no te llegue justo al inicio del mes como me hubiera gustado, pero quería hacer algo diferente para ti este diciembre. He estado preparando un pequeño calendario de Adviento, algo en lo que cada día puedas encontrar una sorpresita, una cartita, algún recuerdo, una canción o simplemente unas palabritas mías para sacarte una sonrisa. Quizás no tengamos muchísimas fotos, ni pueda darte todos los regalitos que quisiera, pero quiero que cada cosita tenga un significado y que puedas sentir todo el cariño con el que lo preparé. También pensé en que dentro de poquito ya no tendremos nuestros días de clases para vernos como siempre, y por eso quería dejarte algo que te acompañe durante diciembre, que te recuerde nuestros momentos y que, incluso cuando no estemos cerquita, tengas un pedacito de mí contigo. Así que perdóname si no llega desde el primer día, mi amor. Lo importante es que lo hice pensando en ti y espero que te guste muchísimo. Te amo, mi pequeña honeybee. 🐝💗"},
-
-{title:"Una de mis cosas favoritas",text:"Hoy quiero contarte algunas de las tantas cosas que me gustan de ti. Amo tus ocurrencias, esos datos curiosos que siempre tienes para contar y cómo, cuando algo te interesa, te pones a investigarlo hasta saberlo todo y terminar ganándoles a todos. También amo tus hoyuelos, tu cabello risadito, tus ojitos y cada una de tus locuras. Esas risas tuyas de loquita, de brujita y de todo un poquito que a veces me hacen reír incluso sin saber qué está pasando. Y hay algo que quiero destacar: amo cómo cantas. En serio, tu voz es hermosa y podría escucharte cantar muchísimas veces sin aburrirme. Me encanta esa parte de ti. Podría seguir mencionando mil cosas más, porque créeme que esta lista no terminaría hoy. Pero quería que supieras que amo tanto esas pequeñas cosas que quizás tú no notas, pero que para mí hacen que seas tú. Y justamente por eso me encantas tanto, mi niña. ♡"},
-
-{title:"Un recuerdo nuestro",text:"¿Sabes? Hay un momento que recuerdo con muchísimo cariño y que, aunque quizás pareció algo pequeño, para mí significó bastante. Todo empezó en un salón de clases, una mañana en la que nos tocaba el curso de Arte. Parecía un día cualquiera, de esos en los que uno no espera que pase algo especial. Estábamos escuchando canciones y, de pronto, empezó a sonar «Ahora te puedes marchar», de Luis Miguel. Y aquí viene lo bonito. Yo, todo emocionado al reconocer la canción, giré hacia mi lado izquierdo y te señalé. Pero lo que no me esperaba era que tú hicieras exactamente lo mismo conmigo. ¡Los dos señalándonos al mismo tiempo! No sé si en ese instante tú sentiste lo mismo que yo, pero para mí fue uno de esos pequeños momentos en los que algo simplemente hace clic. Fue espontáneo, inesperado y muy nuestro. A veces pienso que nuestra historia también está hecha de esas pequeñas coincidencias que terminan significando muchísimo. Y si pudiera volver a ese salón, a esa mañana y a ese instante, lo haría sin dudarlo. Quién diría que una canción de Luis Miguel nos regalaría un recuerdo tan bonito. Te amo muchísimo, mi niña. Gracias por ser parte de mi historia y por todos esos momentos que todavía nos quedan por vivir. 💕",type:"photo3"},
-
-{title:"Nuestra canción",text:"Hoy quiero compartir contigo algo que sé que a los dos nos gusta mucho: la música. Nuestra canción principal de hoy es Someday, de Zombies. Me encanta porque podemos cantarla juntos, aunque tengo que admitir que yo no llego ni de cerca a cantarla como tú. Tu voz es hermosa y creo que nunca me cansaría de escucharte. También tenemos otras canciones que forman parte de nuestra pequeña colección, como There's Nothing Holdin' Me Back, Ameri, Buscarte Lejos y Gone, Gone, Gone. Quizás para otras personas sean solamente canciones, pero para nosotros tienen algo especial. Me gusta que podamos compartir estos gustos, cantarlas y encontrar en ellas momentos que nos recuerden al otro. Así que dale play, mi niña. Y cuando volvamos a cantarlas juntos, prometo intentarlo, aunque probablemente tú termines haciendo toda la parte bonita. Te amo. ♡",type:"song"},
-
-{
-title:"A pesar de todo, te sigo eligiendo ♡",
-text:`Mi niña:
-
+  {
+    title:"Empecemos nuestro diciembre",
+    text:"Mi niña, quería contarte algo. Sé que hoy ya es 1 de diciembre y quizás este regalito no te llegue justo al inicio del mes como me hubiera gustado, pero quería hacer algo diferente para ti este diciembre. He estado preparando un pequeño calendario de Adviento, algo en lo que cada día puedas encontrar una sorpresita, una cartita, algún recuerdo, una canción o simplemente unas palabritas mías para sacarte una sonrisa. Quizás no tengamos muchísimas fotos, ni pueda darte todos los regalitos que quisiera, pero quiero que cada cosita tenga un significado y que puedas sentir todo el cariño con el que lo preparé. También pensé en que dentro de poquito ya no tendremos nuestros días de clases para vernos como siempre, y por eso quería dejarte algo que te acompañe durante diciembre, que te recuerde nuestros momentos y que, incluso cuando no estemos cerquita, tengas un pedacito de mí contigo. Así que perdóname si no llega desde el primer día, mi amor. Lo importante es que lo hice pensando en ti y espero que te guste muchísimo. Te amo, mi pequeña honeybee. 🐝💗"
+  },
+  {
+    title:"Una de mis cosas favoritas",
+    text:"Hoy quiero contarte algunas de las tantas cosas que me gustan de ti. Amo tus ocurrencias, esos datos curiosos que siempre tienes para contar y cómo, cuando algo te interesa, te pones a investigarlo hasta saberlo todo y terminar ganándoles a todos. También amo tus hoyuelos, tu cabello risadito, tus ojitos y cada una de tus locuras. Esas risas tuyas de loquita, de brujita y de todo un poquito que a veces me hacen reír incluso sin saber qué está pasando. Y hay algo que quiero destacar: amo cómo cantas. En serio, tu voz es hermosa y podría escucharte cantar muchísimas veces sin aburrirme. Me encanta esa parte de ti. Podría seguir mencionando mil cosas más, porque créeme que esta lista no terminaría hoy. Pero quería que supieras que amo tanto esas pequeñas cosas que quizás tú no notas, pero que para mí hacen que seas tú. Y justamente por eso me encantas tanto, mi niña. ♡"
+  },
+  {
+    title:"Un recuerdo nuestro",
+    text:"¿Sabes? Hay un momento que recuerdo con muchísimo cariño y que, aunque quizás pareció algo pequeño, para mí significó bastante. Todo empezó en un salón de clases, una mañana en la que nos tocaba el curso de Arte. Parecía un día cualquiera, de esos en los que uno no espera que pase algo especial. Estábamos escuchando canciones y, de pronto, empezó a sonar «Ahora te puedes marchar», de Luis Miguel. Y aquí viene lo bonito. Yo, todo emocionado al reconocer la canción, giré hacia mi lado izquierdo y te señalé. Pero lo que no me esperaba era que tú hicieras exactamente lo mismo conmigo. ¡Los dos señalándonos al mismo tiempo! No sé si en ese instante tú sentiste lo mismo que yo, pero para mí fue uno de esos pequeños momentos en los que algo simplemente hace clic. Fue espontáneo, inesperado y muy nuestro. A veces pienso que nuestra historia también está hecha de esas pequeñas coincidencias que terminan significando muchísimo. Y si pudiera volver a ese salón, a esa mañana y a ese instante, lo haría sin dudarlo. Quién diría que una canción de Luis Miguel nos regalaría un recuerdo tan bonito. Te amo muchísimo, mi niña. Gracias por ser parte de mi historia y por todos esos momentos que todavía nos quedan por vivir. 💕",
+    type:"photo3"
+  },
+  {
+    title:"Nuestra canción",
+    text:"Hoy quiero compartir contigo algo que sé que a los dos nos gusta mucho: la música. Nuestra canción principal de hoy es Someday, de Zombies. Me encanta porque podemos cantarla juntos, aunque tengo que admitir que yo no llego ni de cerca a cantarla como tú. Tu voz es hermosa y creo que nunca me cansaría de escucharte. También tenemos otras canciones que forman parte de nuestra pequeña colección, como There's Nothing Holdin' Me Back, Ameri, Buscarte Lejos y Gone, Gone, Gone. Quizás para otras personas sean solamente canciones, pero para nosotros tienen algo especial. Me gusta que podamos compartir estos gustos, cantarlas y encontrar en ellas momentos que nos recuerden al otro. Así que dale play, mi niña. Y cuando volvamos a cantarlas juntos, prometo intentarlo, aunque probablemente tú termines haciendo toda la parte bonita. Te amo. ♡",
+    type:"song"
+  },
+  {
+    title:"A pesar de todo, te sigo eligiendo ♡",
+    text:`Mi niña:
 Hoy quiero tomarme un momento para hablarte de nosotros. De todo lo que hemos vivido, de lo mucho que hemos compartido y de todo lo que todavía nos queda por experimentar.
-
 Si miro hacia atrás, me doy cuenta de que hemos construido una historia llena de momentos que siempre voy a guardar en mi corazón.
-
 Pero también sé que no todo ha sido fácil. Hemos tenido discusiones, momentos en los que no nos hemos entendido y situaciones en las que quizás nos hemos lastimado.
-
 Sin embargo, hay algo que quiero que tengas muy presente: yo no quiero que nuestra historia se mida por las veces que discutimos, sino también por todas las veces que intentamos comprendernos, mejorar y seguir adelante.
-
 No espero que seamos perfectos, porque sé que ambos tenemos mucho que aprender. Quiero que podamos hablar cuando algo nos duela, escucharnos, reconocer nuestros errores y no permitir que el orgullo termine siendo más importante que nosotros.
-
 Quiero seguir estando en tus días bonitos, pero también aprender a acompañarte en los difíciles. Quiero verte cumplir tus sueños, celebrar tus logros y seguir descubriendo cosas de ti.
-
 Y, sobre todo, quiero que Dios nos siga dando la sabiduría y la paciencia para cuidar este amor que hemos construido.
-
 Macarena, todavía quiero muchísimas cosas contigo. Nos quedan canciones por cantar, lugares por conocer, abrazos por darnos y recuerdos que aún no imaginamos.
-
 Así que, aunque no siempre todo sea sencillo, quiero que sigamos aprendiendo a elegirnos, pero también a cuidarnos, respetarnos y amarnos de una manera cada vez más bonita.
-
 Gracias por todo lo que hemos vivido y por seguir formando parte de mi vida. Te amo, mi pequeña honeybee. Y sí, todavía quiero que seas tú en todos esos momentos que nos faltan por vivir. ♡
-
 P. D.: Y antes de que se me olvide, mi niña, sé que este calendario es virtual, pero eso no significa que no vaya a tener sus sorpresitas.
-
 Habrá regalitos, pequeños detalles, recuerdos, canciones y, por supuesto, cartitas y textos que quiero dedicarte.
-
 Quizás algunos días encuentres algo que te haga sonreír, otros que te recuerden algún momento nuestro y otros en los que simplemente quiera decirte cuánto te amo.
-
 Porque cada día tiene un pedacito de mí para ti. 🐝♡`
-},
-
-{title:"Una foto, mil recuerdos",text:"Esta fotografía guarda más de lo que se ve a simple vista: guarda el cariño, el tiempo compartido y las ganas de seguir sumando historias.\n\nDedicatoria: Para la persona que hace mis días más bonitos, hoy y siempre. ♡",type:"photo6"},
-
-{title:"Lo que admiro de ti",text:"Admiro muchísimo tu forma de ser, tu sensibilidad, tu fuerza y esa personalidad que te hace irrepetible. Me inspira verte crecer y perseguir tus sueños, y me alegra poder acompañarte mientras avanzas hacia todo lo que deseas lograr."},
-
-{title:"Vale por un abrazo",text:"🎟️ CUPÓN OFICIAL\nVálido por: Un abrazo largo, apretado y sin apuro.\n\nCanjeable: Hoy mismo o en nuestro próximo encuentro. Sin fecha de vencimiento y con todos los abrazos extra que quieras sumar. ♡"},
-
-{title:"Cuando nos extrañemos",text:"Si algún día nos toca estar lejos o con horarios cruzados y sientes que me extrañas, acuérdate de esto: la distancia no apaga lo que siento por ti. Seguimos en el mismo equipo, cuidándonos y esperando el momento de volver a vernos."},
-
-{title:"Una cita pendiente",text:"Tenemos una cita pendiente: [escribe aquí el plan o lugar].\n\nSin apuros ni relojes, solo tú y yo disfrutando del tiempo juntos."},
-
-{title:"Gracias por...",text:"Gracias por estos años juntos, por cada etapa compartida, por las risas, por la paciencia y por haberme dado un lugar tan especial a tu lado. Mirar atrás y ver todo lo que hemos vivido contigo me llena de gratitud."},
-
-{title:"Un día para ti",text:"Hoy te toca bajar un cambio, respirar profundo y cuidarte. Descansa lo que necesites, haz algo que te relaje y recuerda que no tienes que demostrar nada para merecer cariño y tranquilidad."},
-
-{title:"Nuestro pequeño universo",text:"Tenemos nuestro propio idioma hecho de bromas internas, apodos, frases y momentos que solo nosotros entendemos.\n\n[Puedes añadir aquí tus apodos o frases favoritas]\nMe encanta tener ese rincón secreto que es solo nuestro."},
-
-{title:"Una carta cortita",text:"Mi niña, si volviera atrás y tuviera que elegir de nuevo con quién compartir tantos momentos, te elegiría a ti sin dudarlo. Gracias por caminar a mi lado y hacer que este cariño crezca cada día."},
-
-{title:"Un deseo para ti",text:"Deseo que nunca te falten motivos para sonreír, paz en tus días y valor para ir tras tus sueños. Yo quiero seguir aquí, celebrando tus logros y dándote ánimos cuando lo necesites."},
-
-{title:"Nuestro próximo recuerdo",text:"Propuesta para crear un nuevo recuerdo juntos: [escribe aquí una idea sencilla].\n\nCada recuerdo nuevo es una página más de nuestra historia."},
-
-{title:"Un reto de hoy",text:"Hoy tenemos un reto: envíame una canción que describa cómo te sientes hoy y yo te enviaré la mía. Después nos contamos por qué elegimos cada una. ♡"},
-
-{title:"Lo que viene",text:"Se vienen etapas nuevas, cambios y el cierre del colegio, donde cada uno tendrá nuevas metas y rutinas. Quiero que cuidemos nuestra relación con comunicación, respeto y cariño, adaptándonos juntos a lo que venga sin soltarnos."},
-
-{title:"Un abrazo a distancia",text:"Te mando este detalle a distancia con todo mi cariño para recordarte que estoy cerca de ti. Cierra los ojos un segundo y siente este abrazo que va directo para ti, mi honeybee. ♡",type:"extra19"},
-
-{title:"Gracias por este año",text:"Este año trajimos historias, aprendizajes, momentos de alegría y también conversaciones para entendernos mejor. Todo lo vivido —lo dulce y lo que nos hizo crecer— construyó lo que somos hoy."},
-
-{title:"Una cosa que quiero hacer contigo",text:"Algunos planes que todavía quiero cumplir contigo:\n• [Plan 1: ej. viajar a un lugar nuevo]\n• [Plan 2: ej. tomar fotos en una salida especial]\n• [Plan 3: ej. cocinar algo juntos]\n\nVamos paso a paso, que nos queda mucho por vivir."},
-
-{title:"Tu regalo",text:"Hoy tienes un regalo especial pensado para ti: [describe aquí tu detalle físico o carta].\n\nLo preparé con mucho cariño porque quería verte sonreír. 🎁"},
-
-{title:"Casi Navidad",text:"Ya casi es Navidad y quería recordarte lo importante que eres para mí. Ojalá hoy sientas calma, alegría y todo el cariño que quiero regalarte en estas fechas."},
-
-{title:"Feliz Navidad, mi amor",text:"Feliz Navidad, mi niña. ❤️\n\nLlegar al día 24 contigo me hace sentir muy agradecido. Gracias por formar parte de mi historia, por cada momento compartido y por hacer que mi vida sea más bonita.\n\nDeseo que la Navidad traiga paz a tu corazón y a tu familia, y que el nuevo año nos encuentre creciendo, cuidándonos y creando muchísimos recuerdos más. Te quiero muchísimo."}
+  },
+  {
+    title:"Una foto, mil recuerdos",
+    text:"Esta fotografía guarda más de lo que se ve a simple vista: guarda el cariño, el tiempo compartido y las ganas de seguir sumando historias.\n\nDedicatoria: Para la persona que hace mis días más bonitos, hoy y siempre. ♡",
+    type:"photo6"
+  },
+  {
+    title:"Lo que admiro de ti",
+    text:"Admiro muchísimo tu forma de ser, tu sensibilidad, tu fuerza y esa personalidad que te hace irrepetible. Me inspira verte crecer y perseguir tus sueños, y me alegra poder acompañarte mientras avanzas hacia todo lo que deseas lograr."
+  },
+  {
+    title:"Vale por un abrazo",
+    text:"🎟️ CUPÓN OFICIAL\nVálido por: Un abrazo largo, apretado y sin apuro.\n\nCanjeable: Hoy mismo o en nuestro próximo encuentro. Sin fecha de vencimiento y con todos los abrazos extra que quieras sumar. ♡"
+  },
+  {
+    title:"Cuando nos extrañemos",
+    text:"Si algún día nos toca estar lejos o con horarios cruzados y sientes que me extrañas, acuérdate de esto: la distancia no apaga lo que siento por ti. Seguimos en el mismo equipo, cuidándonos y esperando el momento de volver a vernos."
+  },
+  {
+    title:"Una cita pendiente",
+    text:"Tenemos una cita pendiente: [escribe aquí el plan o lugar].\n\nSin apuros ni relojes, solo tú y yo disfrutando del tiempo juntos."
+  },
+  {
+    title:"Gracias por...",
+    text:"Gracias por estos años juntos, por cada etapa compartida, por las risas, por la paciencia y por haberme dado un lugar tan especial a tu lado. Mirar atrás y ver todo lo que hemos vivido contigo me llena de gratitud."
+  },
+  {
+    title:"Un día para ti",
+    text:"Hoy te toca bajar un cambio, respirar profundo y cuidarte. Descansa lo que necesites, haz algo que te relaje y recuerda que no tienes que demostrar nada para merecer cariño y tranquilidad."
+  },
+  {
+    title:"Nuestro pequeño universo",
+    text:"Tenemos nuestro propio idioma hecho de bromas internas, apodos, frases y momentos que solo nosotros entendemos.\n\n[Puedes añadir aquí tus apodos o frases favoritas]\nMe encanta tener ese rincón secreto que es solo nuestro."
+  },
+  {
+    title:"Una carta cortita",
+    text:"Mi niña, si volviera atrás y tuviera que elegir de nuevo con quién compartir tantos momentos, te elegiría a ti sin dudarlo. Gracias por caminar a mi lado y hacer que este cariño crezca cada día."
+  },
+  {
+    title:"Un deseo para ti",
+    text:"Deseo que nunca te falten motivos para sonreír, paz en tus días y valor para ir tras tus sueños. Yo quiero seguir aquí, celebrando tus logros y dándote ánimos cuando lo necesites."
+  },
+  {
+    title:"Nuestro próximo recuerdo",
+    text:"Propuesta para crear un nuevo recuerdo juntos: [escribe aquí una idea sencilla].\n\nCada recuerdo nuevo es una página más de nuestra historia."
+  },
+  {
+    title:"Un reto de hoy",
+    text:"Hoy tenemos un reto: envíame una canción que describa cómo te sientes hoy y yo te enviaré la mía. Después nos contamos por qué elegimos cada una. ♡"
+  },
+  {
+    title:"Lo que viene",
+    text:"Se vienen etapas nuevas, cambios y el cierre del colegio, donde cada uno tendrá nuevas metas y rutinas. Quiero que cuidemos nuestra relación con comunicación, respeto y cariño, adaptándonos juntos a lo que venga sin soltarnos."
+  },
+  {
+    title:"Un abrazo a distancia",
+    text:"Te mando este detalle a distancia con todo mi cariño para recordarte que estoy cerca de ti. Cierra los ojos un segundo y siente este abrazo que va directo para ti, mi honeybee. ♡",
+    type:"extra19"
+  },
+  {
+    title:"Gracias por este año",
+    text:"Este año trajimos historias, aprendizajes, momentos de alegría y también conversaciones para entendernos mejor. Todo lo vivido —lo dulce y lo que nos hizo crecer— construyó lo que somos hoy."
+  },
+  {
+    title:"Una cosa que quiero hacer contigo",
+    text:"Algunos planes que todavía quiero cumplir contigo:\n• [Plan 1: ej. viajar a un lugar nuevo]\n• [Plan 2: ej. tomar fotos en una salida especial]\n• [Plan 3: ej. cocinar algo juntos]\n\nVamos paso a paso, que nos queda mucho por vivir."
+  },
+  {
+    title:"Tu regalo",
+    text:"Hoy tienes un regalo especial pensado para ti: [describe aquí tu detalle físico o carta].\n\nLo preparé con mucho cariño porque quería verte sonreír. 🎁"
+  },
+  {
+    title:"Casi Navidad",
+    text:"Ya casi es Navidad y quería recordarte lo importante que eres para mí. Ojalá hoy sientas calma, alegría y todo el cariño que quiero regalarte en estas fechas."
+  },
+  {
+    title:"Feliz Navidad, mi amor",
+    text:"Feliz Navidad, mi niña. ❤️\n\nLlegar al día 24 contigo me hace sentir muy agradecido. Gracias por formar parte de mi historia, por cada momento compartido y por hacer que mi vida sea más bonita.\n\nDeseo que la Navidad traiga paz a tu corazón y a tu familia, y que el nuevo año nos encuentre creciendo, cuidándonos y creando muchísimos recuerdos más. Te quiero muchísimo."
+  }
 ];
 
-const symbols=["✦","♡","❄","♪","✧","▧","❀","♡","☾","✦","❀","♡","✉","☆","✧","♡","❄","✦","♡","☾","✧","🎁","☆","♥"];
+const symbols=[
+  "✦","♡","❄","♪","✧","▧","❀","♡",
+  "☾","✦","❀","♡","✉","☆","✧","♡",
+  "❄","✦","♡","☾","✧","🎁","☆","♥"
+];
+
 const calendar=document.getElementById("calendar");
 const secretBadge=document.getElementById("secretBadge");
 const secretHeart=document.getElementById("secretHeart");
@@ -173,16 +535,25 @@ function renderCalendar(){
   calendar.innerHTML="";
   const today=new Date();
   const currentDay=today.getMonth()===11?today.getDate():0;
+
   surprises.forEach((item,index)=>{
     const day=index+1;
     const isLocked=!unlockAll&&day>currentDay;
     const btn=document.createElement("button");
+
     btn.className="day"+(day===24?" special":"");
     btn.disabled=isLocked;
-    btn.innerHTML=`<span class="symbol">${symbols[index]}</span><span class="number">${String(day).padStart(2,"0")}</span><span class="caption">${isLocked?"Próximamente":"Abrir sorpresa"}</span>`;
+
+    btn.innerHTML=`
+      <span class="symbol">${symbols[index]}</span>
+      <span class="number">${String(day).padStart(2,"0")}</span>
+      <span class="caption">${isLocked?"Próximamente":"Abrir sorpresa"}</span>
+    `;
+
     btn.addEventListener("click",()=>openDay(day));
     calendar.appendChild(btn);
   });
+
   secretBadge.classList.toggle("show",unlockAll);
 }
 
@@ -193,22 +564,26 @@ function toggleSecretUnlock(){
 
 let heartClicks=0;
 let clickTimer=null;
+
 secretHeart.addEventListener("click",()=>{
   heartClicks++;
   clearTimeout(clickTimer);
+
   if(heartClicks>=5){
     heartClicks=0;
     toggleSecretUnlock();
-  }else{
+  } else {
     clickTimer=setTimeout(()=>{heartClicks=0},1200);
   }
 });
 
 const secretWord="honeybee";
 let typedBuffer="";
+
 document.addEventListener("keydown",e=>{
   if(e.key.length===1){
     typedBuffer=(typedBuffer+e.key.toLowerCase()).slice(-secretWord.length);
+
     if(typedBuffer===secretWord){
       typedBuffer="";
       toggleSecretUnlock();
@@ -218,6 +593,7 @@ document.addEventListener("keydown",e=>{
 
 function appendImageIfValid(container,src,altText){
   if(!src||!src.trim())return;
+
   const img=document.createElement("img");
   img.className="photo";
   img.src=src.trim();
@@ -228,61 +604,79 @@ function appendImageIfValid(container,src,altText){
 function appendSongs(container){
   const playlist=document.createElement("div");
   playlist.className="playlist";
+
   songs.forEach(song=>{
     const box=document.createElement("div");
     box.className="song";
+
     const info=document.createElement("div");
     info.className="song-info";
+
     const title=document.createElement("span");
     title.className="song-title";
     title.textContent=song.title;
+
     const artist=document.createElement("span");
     artist.className="song-artist";
     artist.textContent=song.artist;
+
     info.appendChild(title);
     info.appendChild(artist);
+
     const link=document.createElement("a");
     link.className="action";
     link.textContent="Escuchar ♫";
     link.href=song.url;
     link.target="_blank";
     link.rel="noopener noreferrer";
+
     box.appendChild(info);
     box.appendChild(link);
     playlist.appendChild(box);
   });
+
   container.appendChild(playlist);
 }
 
 function openDay(day){
   const item=surprises[day-1];
+
   document.getElementById("modalDate").textContent=`Día ${day} · Diciembre`;
   document.getElementById("modalTitle").textContent=item.title;
+
   const content=document.getElementById("modalContent");
   content.innerHTML="";
+
   const p=document.createElement("p");
   p.textContent=item.text;
   content.appendChild(p);
 
   if(item.type==="song")appendSongs(content);
-  if(item.type==="photo3")appendImageIfValid(content,photoDay3,"Un recuerdo especial nuestro");
-  if(item.type==="photo6")appendImageIfValid(content,photoDay6,"Una foto de nosotros");
+
+  if(item.type==="photo3"){
+    appendImageIfValid(content,photoDay3,"Un recuerdo especial nuestro");
+  }
+
+  if(item.type==="photo6"){
+    appendImageIfValid(content,photoDay6,"Una foto de nosotros");
+  }
 
   if(item.type==="extra19"&&extraDay19.trim()){
     const cleanVal=extraDay19.trim();
+
     if(/\.(mp3|wav|ogg|m4a)(\?.*)?$/i.test(cleanVal)){
       const audio=document.createElement("audio");
       audio.className="audio-box";
       audio.controls=true;
       audio.src=cleanVal;
       content.appendChild(audio);
-    }else{
+    } else {
       appendImageIfValid(content,cleanVal,"Un detalle a distancia");
     }
   }
+
   document.getElementById("modal").classList.add("show");
 }
-
 function closeModal(){
   document.getElementById("modal").classList.remove("show");
 }
@@ -293,9 +687,7 @@ document.getElementById("modal").addEventListener("click",e=>{
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape")closeModal();
 });
-
 renderCalendar();
 </script>
 </body>
 </html>
-
