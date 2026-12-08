@@ -349,6 +349,19 @@ footer {
   margin:12px 0;
 }
 
+/* CUPÓN DEL DÍA 8 */
+.coupon-image {
+  display:block;
+  width:100%;
+  max-height:420px;
+  height:auto;
+  object-fit:contain;
+  border-radius:16px;
+  margin:18px auto 8px;
+  border:3px solid #fff;
+  box-shadow:0 5px 18px #8b536022;
+}
+
 .photo-collage {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -598,6 +611,7 @@ const photoDay6=[
 
 const photoBaby="https://i.imgur.com/XbGtrJ3.jpg";
 const photoFlowers="https://i.imgur.com/4xu5SUO.jpg";
+const couponDay8="https://i.imgur.com/ITOjOix.jpeg";
 const extraDay19="";
 
 let unlockAll=false;
@@ -764,7 +778,8 @@ Porque cada día tiene un pedacito de mí para ti. 🐝♡`
   },
   {
     title:"Vale por un abrazo",
-    text:"🎟️ CUPÓN OFICIAL\nVálido por: Un abrazo largo, apretado y sin apuro.\n\nCanjeable: Hoy mismo o en nuestro próximo encuentro. Sin fecha de vencimiento y con todos los abrazos extra que quieras sumar. ♡"
+    text:"🎟️ CUPÓN OFICIAL\nVálido por: Un abrazo largo, apretado y sin apuro.\n\nCanjeable: Hoy mismo o en nuestro próximo encuentro. Sin fecha de vencimiento y con todos los abrazos extra que quieras sumar. ♡",
+    type:"coupon"
   },
   {
     title:"Cuando nos extrañemos",
@@ -1026,6 +1041,10 @@ function openDay(day){
 
   if(item.type==="baby"){
     appendBabyPhoto(content);
+  }
+
+  if(item.type==="coupon"){
+    appendImageIfValid(content,couponDay8,"Cupón número 08: vale por un abrazo","coupon-image");
   }
 
   if(item.type==="flowers"){
