@@ -362,6 +362,64 @@ footer {
   box-shadow:0 5px 18px #8b536022;
 }
 
+/* PREGUNTA INTERACTIVA DEL DÍA 9 */
+.day9-question-card {
+  margin:22px 0 8px;
+  padding:19px 17px;
+  border:1px solid #e7c9c5;
+  border-radius:17px;
+  background:linear-gradient(145deg,#fffaf5,#f8e8e5);
+  box-shadow:0 5px 16px #8b536018;
+  text-align:center;
+}
+
+.day9-question-kicker {
+  color:#a36d70;
+  font:10px Arial,sans-serif;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:9px;
+}
+
+.day9-question-button {
+  width:100%;
+  border:1px solid #d8b477;
+  border-radius:13px;
+  padding:13px 14px;
+  background:#fffdf9;
+  color:var(--wine);
+  cursor:pointer;
+  font:15px Georgia,serif;
+  transition:.2s;
+}
+
+.day9-question-button:hover {
+  background:#f8ece8;
+  transform:translateY(-2px);
+}
+
+.day9-question-answer {
+  display:none;
+  margin-top:15px;
+  padding:15px 13px;
+  border-radius:13px;
+  background:rgba(255,255,255,.72);
+  color:var(--ink);
+  font:15px/1.7 Georgia,serif;
+  text-align:left;
+}
+
+.day9-question-answer.show { display:block; }
+
+.day9-question-answer strong {
+  display:block;
+  color:var(--wine);
+  font-size:17px;
+  font-weight:normal;
+  text-align:center;
+  margin-bottom:9px;
+}
+
 .photo-collage {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -782,8 +840,24 @@ Porque cada día tiene un pedacito de mí para ti. 🐝♡`
     type:"coupon"
   },
   {
-    title:"Cuando nos extrañemos",
-    text:"Si algún día nos toca estar lejos o con horarios cruzados y sientes que me extrañas, acuérdate de esto: la distancia no apaga lo que siento por ti. Seguimos en el mismo equipo, cuidándonos y esperando el momento de volver a vernos."
+    title:"Incluso cuando no estás ♡",
+    text:`Mi niña:
+Hay algo que he estado pensando últimamente. Todavía compartimos salón, seguimos viéndonos en el colegio y tenemos esos pequeños momentos juntos que, aunque a veces parezcan cotidianos, sé que más adelante voy a extrañar muchísimo.
+
+Y justamente por eso quiero aprovecharlos más. Quiero que estos días que todavía nos quedan en el colegio estén llenos de momentos bonitos, de conversaciones, risas, ocurrencias y de esas pequeñas cosas que hacemos cuando estamos juntos.
+
+También quiero hablarte de algo que sé que a veces te incomoda: muchas veces, después del colegio, suelo irme a dormir y termino desconectándome un buen rato. Sé que hay ocasiones en las que quisieras que estuviera contigo, que te acompañara o que simplemente tuviera un poquito más de tiempo para ti. Y reconozco que a veces no he sabido estar presente como te gustaría.
+
+No quiero que pienses que no me importas o que no quiero compartir mi tiempo contigo. Al contrario, quiero mejorar en eso. Sé que no basta con decirlo, también tengo que demostrarlo con mis acciones, escuchándote, dándote tu tiempo y haciendo que te sientas acompañada.
+
+Y quiero que sepas que no es algo que quiera cambiar solamente por ahora. Quiero seguir mejorando por ti, por mí y por nosotros. Antes, ahora y después. Porque quiero aprender a quererte cada vez mejor, no solamente con palabras, sino también con pequeños detalles y acciones.
+
+Quizás todavía nos quedan muchos días para vernos en el colegio, pero no quiero esperar hasta el último día para empezar a aprovecharlos. Quiero que hagamos más de esas cositas que después podamos recordar con una sonrisa.
+
+Y si hay algo que te gustaría que hiciéramos más antes de terminar las clases, quiero que me lo digas. Me gustaría saberlo y hacerlo contigo.
+
+Te amo muchísimo, mi pequeña honeybee. Gracias por tenerme paciencia mientras sigo aprendiendo a ser mejor para ti. ♡`,
+    type:"day9-question"
   },
   {
     title:"Una cita pendiente",
@@ -971,6 +1045,44 @@ function appendFlowerPhoto(container){
   appendImageIfValid(container,photoFlowers,"El día de las flores","flower-photo");
 }
 
+function appendDay9Question(container){
+  const card=document.createElement("div");
+  card.className="day9-question-card";
+
+  const kicker=document.createElement("div");
+  kicker.className="day9-question-kicker";
+  kicker.textContent="Una preguntita para ti ♡";
+
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="day9-question-button";
+  button.textContent="Hay algo que quiero preguntarte... Presióname para descubrirlo ✨";
+  button.setAttribute("aria-expanded","false");
+
+  const answer=document.createElement("div");
+  answer.className="day9-question-answer";
+
+  const question=document.createElement("strong");
+  question.textContent="¿Qué es lo que más vas a extrañar de nosotros cuando ya no nos veamos todos los días en el colegio?";
+
+  const instruction=document.createElement("div");
+  instruction.textContent="Piensa en esas pequeñas cosas que hacemos juntos y que te gustaría seguir viviendo. Dímelas, mi niña, porque quiero que en estos días que todavía nos quedan hagamos mucho más de aquello que vas a extrañar. No quiero que se quede solamente en una respuesta, quiero que podamos convertirlo en recuerdos. ♡";
+
+  answer.appendChild(question);
+  answer.appendChild(instruction);
+
+  button.addEventListener("click",()=>{
+    const isOpen=answer.classList.toggle("show");
+    button.setAttribute("aria-expanded",String(isOpen));
+    button.textContent=isOpen?"Cerrar preguntita ♡":"Hay algo que quiero preguntarte... Presióname para descubrirlo ✨";
+  });
+
+  card.appendChild(kicker);
+  card.appendChild(button);
+  card.appendChild(answer);
+  container.appendChild(card);
+}
+
 function appendSongs(container){
   const playlist=document.createElement("div");
   playlist.className="playlist";
@@ -1026,6 +1138,10 @@ function openDay(day){
   const p=document.createElement("p");
   p.textContent=item.text;
   content.appendChild(p);
+
+  if(item.type==="day9-question"){
+    appendDay9Question(content);
+  }
 
   if(item.type==="song"){
     appendSongs(content);
