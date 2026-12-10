@@ -670,6 +670,11 @@ const photoDay6=[
 const photoBaby="https://i.imgur.com/XbGtrJ3.jpg";
 const photoFlowers="https://i.imgur.com/4xu5SUO.jpg";
 const couponDay8="https://i.imgur.com/ITOjOix.jpeg";
+const photosDay10=[
+  "https://i.imgur.com/e6AkCf0.jpg",
+  "https://i.imgur.com/Ic8DhYm.jpg",
+  "https://i.imgur.com/Dq5t0tm.jpg"
+];
 const extraDay19="";
 
 let unlockAll=false;
@@ -860,8 +865,26 @@ Te amo muchísimo, mi pequeña honeybee. Gracias por tenerme paciencia mientras 
     type:"day9-question"
   },
   {
-    title:"Una cita pendiente",
-    text:"Tenemos una cita pendiente: [escribe aquí el plan o lugar].\n\nSin apuros ni relojes, solo tú y yo disfrutando del tiempo juntos."
+    title:"Mi lugar favorito ♡",
+    text:`Mi niña:
+A veces me pongo a pensar en cuál podría ser mi lugar favorito. Y aunque podría mencionar muchos lugares bonitos, la verdad es que mi respuesta siempre termina siendo la misma: mi lugar favorito eres tú.
+
+Contigo encuentro una tranquilidad que no siempre sé explicar. Eres esa persona con la que puedo ser yo mismo, hablar de cualquier cosa, reírme por tonterías y sentir que, por un ratito, todo está bien. No importa si estamos haciendo algo especial o simplemente compartiendo un momento cualquiera; cuando estoy contigo, hasta lo más sencillo se vuelve bonito.
+
+Y así como tú eres mi lugar seguro, también quiero que sepas que deseo serlo para ti. Sé que a veces has pasado por momentos en los que no te has sentido tan querida, comprendida o incluida, y me gustaría que conmigo nunca tengas que sentir que debes ganarte un espacio o demostrar algo para merecer cariño.
+
+Quiero que puedas contarme lo que te pasa, incluso cuando no sepas cómo explicarlo. No tienes que esconder lo que sientes ni fingir una sonrisa para estar conmigo. Puedes tener días difíciles, llorar, molestarte, guardar silencio o simplemente necesitar compañía. No espero que estés feliz todo el tiempo; quiero conocerte y acompañarte también en esos días en los que las cosas no salen como quisieras.
+
+No puedo solucionar todo lo que te sucede ni evitar que otras personas te hagan sentir mal, pero sí puedo elegir cómo tratarte, escucharte y demostrarte que eres importante para mí. Quiero darte un espacio en el que te sientas querida, respetada y tomada en cuenta; donde tu voz importe y tus sentimientos también.
+
+Y quiero que sepas que esto también es algo que deseo para nosotros. Que los dos podamos sentirnos seguros, hablar con confianza, apoyarnos y ser nosotros mismos sin miedo a ser juzgados. Porque tú también eres mi refugio, mi calma y una de las partes más bonitas de mis días.
+
+Así que, mi niña, cuando alguna vez sientas que no encajas o que te falta cariño, espero que recuerdes que conmigo tienes a alguien que quiere escucharte y estar a tu lado. No tienes que competir con nadie para recibir amor, ni cambiar quién eres para ser suficiente. Para mí, eres valiosa tal y como eres.
+
+Porque mi lugar favorito no es una dirección, ni una ciudad, ni un sitio al que pueda llegar caminando. Mi lugar favorito es donde estamos tú y yo, siendo nosotros mismos, cuidándonos y aprendiendo a querernos cada día un poquito mejor.
+
+Te amo muchísimo, mi pequeña honeybee. Gracias por ser mi lugar seguro. Y déjame recordarte que tú también mereces tener uno. ♡`,
+    type:"day10"
   },
   {
     title:"Gracias por...",
@@ -1153,6 +1176,10 @@ function openDay(day){
 
   if(item.type==="photo6"){
     appendPhotoCollage(content,photoDay6);
+  }
+
+  if(item.type==="day10"){
+    appendPhotoCollage(content,photosDay10);
   }
 
   if(item.type==="baby"){
