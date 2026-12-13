@@ -420,6 +420,124 @@ footer {
   margin-bottom:9px;
 }
 
+/* SOBRE INTERACTIVO DEL DÍA 12 */
+.envelope-scene {
+  margin:22px auto 10px;
+  width:min(330px,100%);
+  text-align:center;
+}
+.envelope-hint {
+  color:#956b70;
+  font:12px/1.6 Arial,sans-serif;
+  margin:0 0 13px;
+}
+.envelope-button {
+  position:relative;
+  display:block;
+  width:min(290px,100%);
+  height:190px;
+  margin:0 auto;
+  padding:0;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  perspective:900px;
+}
+.envelope-back {
+  position:absolute;
+  inset:20px 8px 8px;
+  border:1px solid #d8b477;
+  border-radius:8px;
+  background:linear-gradient(145deg,#f6dfd5,#edc6c2);
+  box-shadow:0 8px 20px #8b536022;
+}
+.envelope-letter-preview {
+  position:absolute;
+  z-index:1;
+  left:15%;
+  right:15%;
+  top:2px;
+  height:145px;
+  padding:17px 8px;
+  border:1px solid #ead8c5;
+  border-radius:4px;
+  background:#fffdf8;
+  color:#956b70;
+  font:12px Georgia,serif;
+  transition:transform .7s ease;
+}
+.envelope-front {
+  position:absolute;
+  z-index:3;
+  inset:20px 8px 8px;
+  border-radius:8px;
+  background:linear-gradient(145deg,#f2d2ca,#e8b9b6);
+  clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+  border:1px solid #d8b477;
+}
+.envelope-flap {
+  position:absolute;
+  z-index:4;
+  top:20px;
+  left:8px;
+  width:calc(100% - 16px);
+  height:105px;
+  background:#f8e2d9;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top center;
+  transition:transform .65s ease;
+  backface-visibility:hidden;
+}
+.envelope-seal {
+  position:absolute;
+  z-index:5;
+  left:50%;
+  top:91px;
+  transform:translateX(-50%);
+  width:35px;
+  height:35px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#8d3c53;
+  color:#fff8ef;
+  font-size:19px;
+  box-shadow:0 2px 7px #593b4040;
+  transition:opacity .25s ease;
+}
+.envelope-button.opened .envelope-flap {
+  transform:rotateX(180deg);
+  z-index:1;
+}
+.envelope-button.opened .envelope-letter-preview {
+  transform:translateY(-48px);
+}
+.envelope-button.opened .envelope-seal {
+  opacity:0;
+}
+.envelope-letter {
+  display:none;
+  margin:15px 0 0;
+  padding:20px 18px;
+  border:1px solid #ead8c5;
+  border-radius:13px;
+  background:linear-gradient(160deg,#fffdf8,#fff5ed);
+  box-shadow:0 5px 16px #8b536018;
+  text-align:left;
+  animation:letterAppear .7s ease both;
+}
+.envelope-letter.show { display:block; }
+.envelope-letter p {
+  margin:0 0 14px;
+  color:var(--ink);
+  font:16px/1.8 Georgia,serif;
+  white-space:pre-line;
+}
+@keyframes letterAppear {
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
 .photo-collage {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -923,8 +1041,31 @@ Te amo muchísimo, mi pequeña honeybee. Todavía te elijo, todavía quiero esta
 Gracias por todo lo que me has dado y por cada oportunidad que alguna vez me diste. Espero poder demostrarte que estoy dispuesto a hacer las cosas mejor. ♡`
   },
   {
-    title:"Un día para ti",
-    text:"Hoy te toca bajar un cambio, respirar profundo y cuidarte. Descansa lo que necesites, haz algo que te relaje y recuerda que no tienes que demostrar nada para merecer cariño y tranquilidad."
+    title:"Incluso desde aquí, pienso en ti ♡",
+    text:`Mi pequeña honeybee:
+
+Quería dedicarte estas palabritas, aunque no podamos compartir este momento como quizá me gustaría.
+
+A veces extraño muchísimo esos pequeños momentos contigo. Poder verte, conversar de cualquier tontería, escuchar tus ocurrencias, reírnos por cualquier cosa o simplemente tenerte cerca. Son cosas que quizás parecen pequeñas, pero que para mí significan muchísimo.
+
+Sé que ahora estamos pasando por un momento complicado. No quiero hacer como si nada hubiera pasado, ni escribirte estas palabras esperando que de repente todo se solucione. Sé que hay cosas que te han dolido, que hay sentimientos que debo comprender y errores de los que tengo que hacerme responsable.
+
+Pero también quiero que sepas que, incluso en medio de todo esto, sigo valorando muchísimo a la persona que eres y todo lo que hemos compartido.
+
+Ojalá pudiera hacerte llegar un poquito de tranquilidad con estas palabras. Recordarte que eres alguien con muchísimas cosas bonitas, que tienes una forma tan tuya de hacer especiales hasta los momentos más sencillos y que mereces sentirte querida, escuchada y valorada.
+
+No puedo prometerte que nunca volveré a equivocarme, porque soy humano y todavía tengo mucho que aprender. Pero sí puedo comprometerme a reconocer mis errores, trabajar en ellos y demostrar con hechos que quiero ser una mejor persona.
+
+No quiero que estas palabras sean una carga para ti ni que sientas que tienes que responderme de alguna manera. Solo quería que tuvieras este pequeño recordatorio.
+
+Gracias por todos esos momentos que me has regalado, por las oportunidades que me has dado y por todo lo bonito que has compartido conmigo.
+
+Te quiero muchísimo, Macarena. Y aunque hoy no pueda estar cerquita de ti, quería que estas palabras encontraran la manera de llegar hasta donde estás.
+
+Con cariño, para mi pequeña honeybee. ♡
+
+P. D.: Si pudiera elegir un pequeño momento para repetir, serían muchos de esos instantes sencillos que compartimos sin saber lo especiales que llegarían a ser.`,
+    type:"envelope"
   },
   {
     title:"Nuestro pequeño universo",
@@ -1100,6 +1241,59 @@ function appendFlowerPhoto(container){
   appendImageIfValid(container,photoFlowers,"El día de las flores","flower-photo");
 }
 
+function appendEnvelope(container,text){
+  const scene=document.createElement("div");
+  scene.className="envelope-scene";
+
+  const hint=document.createElement("p");
+  hint.className="envelope-hint";
+  hint.textContent="Hay unas palabras esperando por ti. Abre el sobre ♡";
+
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="envelope-button";
+  button.setAttribute("aria-label","Abrir la carta");
+
+  const back=document.createElement("span");
+  back.className="envelope-back";
+
+  const preview=document.createElement("span");
+  preview.className="envelope-letter-preview";
+  preview.textContent="Para mi pequeña honeybee...";
+
+  const front=document.createElement("span");
+  front.className="envelope-front";
+
+  const flap=document.createElement("span");
+  flap.className="envelope-flap";
+
+  const seal=document.createElement("span");
+  seal.className="envelope-seal";
+  seal.textContent="♡";
+
+  button.append(back,preview,front,flap,seal);
+
+  const letter=document.createElement("div");
+  letter.className="envelope-letter";
+
+  text.split("\\n").forEach(paragraph=>{
+    const p=document.createElement("p");
+    p.textContent=paragraph;
+    letter.appendChild(p);
+  });
+
+  button.addEventListener("click",()=>{
+    const opened=button.classList.toggle("opened");
+    button.setAttribute("aria-expanded",String(opened));
+    button.setAttribute("aria-label",opened?"Cerrar el sobre":"Abrir la carta");
+    hint.textContent=opened?"Una cartita escrita para ti, con cariño. ♡":"Hay unas palabras esperando por ti. Abre el sobre ♡";
+    letter.classList.toggle("show",opened);
+  });
+
+  scene.append(hint,button,letter);
+  container.appendChild(scene);
+}
+
 function appendDay9Question(container){
   const card=document.createElement("div");
   card.className="day9-question-card";
@@ -1190,9 +1384,13 @@ function openDay(day){
   const content=document.getElementById("modalContent");
   content.innerHTML="";
 
-  const p=document.createElement("p");
-  p.textContent=item.text;
-  content.appendChild(p);
+  if(item.type==="envelope"){
+    appendEnvelope(content,item.text);
+  }else{
+    const p=document.createElement("p");
+    p.textContent=item.text;
+    content.appendChild(p);
+  }
 
   if(item.type==="day9-question"){
     appendDay9Question(content);
