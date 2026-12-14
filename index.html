@@ -624,6 +624,136 @@ footer {
   margin-top:20px;
 }
 
+
+/* UNIVERSO INTERACTIVO DEL DÍA 13 */
+.universe-scene {
+  position:relative;
+  margin:22px auto 12px;
+  padding:24px 14px 20px;
+  min-height:390px;
+  overflow:hidden;
+  border:1px solid #c9a9cf;
+  border-radius:20px;
+  background:
+    radial-gradient(circle at 50% 48%,rgba(255,226,241,.95) 0,rgba(192,151,202,.35) 24%,transparent 48%),
+    radial-gradient(circle at 18% 18%,#6e527e 0,#302943 48%,#191c35 100%);
+  box-shadow:inset 0 0 35px #17152c88,0 7px 20px #593b4020;
+  color:#fff8fb;
+}
+.universe-scene:before,
+.universe-scene:after {
+  content:"✦  ·     ✧       ·   ✦      ·      ✧";
+  position:absolute;
+  left:5%;
+  right:5%;
+  color:#fff4d9;
+  opacity:.72;
+  letter-spacing:13px;
+  font-size:13px;
+  pointer-events:none;
+}
+.universe-scene:before { top:18px; }
+.universe-scene:after { bottom:15px; transform:rotate(180deg); }
+.universe-heading {
+  position:relative;
+  z-index:1;
+  margin:0 0 8px;
+  color:#fff3f8;
+  font:11px Arial,sans-serif;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+.universe-orbit {
+  position:relative;
+  z-index:1;
+  width:min(330px,100%);
+  height:270px;
+  margin:8px auto 0;
+}
+.universe-orbit:before,
+.universe-orbit:after {
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  border:1px solid #f9d9f080;
+  border-radius:50%;
+  transform:translate(-50%,-50%) rotate(-22deg);
+  pointer-events:none;
+}
+.universe-orbit:before { width:275px;height:155px; }
+.universe-orbit:after { width:205px;height:235px;transform:translate(-50%,-50%) rotate(32deg); }
+.universe-sun {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:92px;
+  height:92px;
+  transform:translate(-50%,-50%);
+  display:grid;
+  place-items:center;
+  border:2px solid #fff0d9;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff6d8,#e9a9c7 48%,#a75c91 100%);
+  box-shadow:0 0 18px #ffd9e8,0 0 42px #d99acb99;
+  color:#642d58;
+  font: bold 13px Georgia,serif;
+  text-align:center;
+  line-height:1.25;
+}
+.universe-planet {
+  position:absolute;
+  z-index:2;
+  width:76px;
+  min-height:64px;
+  padding:7px 4px;
+  border:1px solid #fff1dfaa;
+  border-radius:50%;
+  color:#fff;
+  background:linear-gradient(145deg,#b87fae,#684c83);
+  box-shadow:0 0 15px #d9a8e477;
+  cursor:pointer;
+  font:11px/1.25 Arial,sans-serif;
+  transition:transform .2s,filter .2s;
+}
+.universe-planet:hover,
+.universe-planet:focus-visible { transform:scale(1.1);filter:brightness(1.18);outline:2px solid #fff4df; }
+.universe-planet span { display:block;font-size:17px;margin-bottom:3px; }
+.universe-planet.p1 { left:8%;top:15%;background:linear-gradient(145deg,#e5a4bb,#a34f78); }
+.universe-planet.p2 { right:5%;top:16%;background:linear-gradient(145deg,#d8b477,#9a6a8a); }
+.universe-planet.p3 { left:0;bottom:13%;background:linear-gradient(145deg,#9f9bd8,#5c579e); }
+.universe-planet.p4 { right:0;bottom:13%;background:linear-gradient(145deg,#d99b9d,#a85a69); }
+.universe-planet.p5 { left:50%;top:0;transform:translateX(-50%);background:linear-gradient(145deg,#9ac6c0,#4d8586); }
+.universe-planet.p5:hover { transform:translateX(-50%) scale(1.1); }
+.universe-planet.p6 { left:50%;bottom:0;transform:translateX(-50%);background:linear-gradient(145deg,#c5a0d9,#805ca7); }
+.universe-planet.p6:hover { transform:translateX(-50%) scale(1.1); }
+.universe-message {
+  position:relative;
+  z-index:2;
+  min-height:75px;
+  margin:12px 2px 0;
+  padding:13px 14px;
+  border:1px solid #f8d9e6aa;
+  border-radius:13px;
+  background:#211d39cc;
+  color:#fff6f8;
+  font:14px/1.65 Georgia,serif;
+  text-align:center;
+}
+.universe-hint {
+  position:relative;
+  z-index:1;
+  margin:10px 0 0;
+  color:#f6dce8;
+  font:11px/1.5 Arial,sans-serif;
+}
+@media(max-width:560px) {
+  .universe-scene { padding-left:9px;padding-right:9px; }
+  .universe-orbit { height:260px; }
+  .universe-orbit:before { width:245px; }
+  .universe-planet { width:70px;min-height:60px;font-size:10px; }
+}
+
 @media(max-width:560px) {
   .grid { grid-template-columns:repeat(3,1fr); gap:9px; }
   .day { min-height:100px; }
@@ -1069,7 +1199,28 @@ P. D.: Si pudiera elegir un pequeño momento para repetir, serían muchos de eso
   },
   {
     title:"Nuestro pequeño universo",
-    text:"Tenemos nuestro propio idioma hecho de bromas internas, apodos, frases y momentos que solo nosotros entendemos.\n\n[Puedes añadir aquí tus apodos o frases favoritas]\nMe encanta tener ese rincón secreto que es solo nuestro."
+    text:`Hay algo que me gusta mucho de nosotros, y es que tenemos nuestro propio universo. Uno que está lleno de palabras, apodos, bromas y pequeñas cosas que quizás nadie más entendería, pero que para mí significan muchísimo.
+
+A veces eres mi duendecilla, mi minion, mi princesa, mi Rapunzel, mi Risitos, mi bella, mi hermosa o simplemente mi amor. También eres mi mundo, mi alma, mi corazón y hasta mi bebé. Y sí, también está ese «baba» que no sé de dónde salió, pero que ya forma parte de nosotros.
+
+Y luego estás tú, con tus formas de llamarme: poste, jirafa, príncipe azul y quién sabe cuántas cosas más. Quizás no siempre sean los apodos más románticos del mundo, pero son nuestros, y eso los hace especiales.
+
+Me gusta pensar que cada uno de esos nombres guarda un pedacito de nuestra historia. Que cuando me dices alguno, no es solamente una palabra, sino una manera de recordarme que tenemos algo que hemos construido entre los dos.
+
+Y si tuviera que elegir un nombre para todo ese universo, creo que sería simplemente «nosotros».
+
+Porque no necesito que nuestro universo sea perfecto, ni que todos los días sean bonitos. Sé que también existen días difíciles, diferencias y momentos en los que no sabemos cómo entendernos. Pero incluso con todo eso, hay algo que quiero que sepas: te amo y valoro muchísimo todo lo que hemos compartido.
+
+No quiero que seas solamente una persona que pasó por mi vida. Quiero seguir conociéndote, seguir descubriendo tus ocurrencias, escuchar tus historias, reírme de tus locuras y crear recuerdos que algún día podamos mirar con muchísimo cariño.
+
+Si pudiera guardar nuestro universo en algún lugar, guardaría cada apodo, cada risa, cada mirada y cada pequeño detalle que nos hace ser nosotros.
+
+Y si me preguntaran dónde está mi lugar favorito del universo, creo que respondería que es donde estás tú.
+
+Te amo, mi pequeña duendecilla, mi Risitos, mi princesa y mi mundo. ♡
+
+Con cariño, tu poste, tu jirafa y tu supuesto príncipe azul. ♡`,
+    type:"universe"
   },
   {
     title:"Una carta cortita",
@@ -1332,6 +1483,57 @@ function appendDay9Question(container){
   container.appendChild(card);
 }
 
+function appendUniverse(container){
+  const scene=document.createElement("div");
+  scene.className="universe-scene";
+
+  const heading=document.createElement("div");
+  heading.className="universe-heading";
+  heading.textContent="Un pequeño mapa de nuestro universo";
+
+  const orbit=document.createElement("div");
+  orbit.className="universe-orbit";
+
+  const sun=document.createElement("div");
+  sun.className="universe-sun";
+  sun.innerHTML="♡<br>NOSOTROS";
+  orbit.appendChild(sun);
+
+  const planets=[
+    {label:"Duendecilla",symbol:"🍄",className:"p1",message:"Mi duendecilla, mi minion y esa personita llena de ocurrencias que hace que hasta los días más normales tengan algo especial."},
+    {label:"Princesa",symbol:"👑",className:"p2",message:"Mi princesa, mi bella, mi hermosa y mi Rapunzel (aunque no tanto). Todos esos nombres son distintas formas de decirte cuánto te quiero."},
+    {label:"Risitos",symbol:"🌷",className:"p3",message:"Mi Risitos: tus rizos, tus hoyuelos, tus ojitos y todos esos detalles tan tuyos que hacen que seas tú."},
+    {label:"Mi mundo",symbol:"💗",className:"p4",message:"Mi amor, mi alma, mi corazón y mi bebé. Palabras pequeñas para intentar nombrar un cariño enorme."},
+    {label:"Baba",symbol:"✨",className:"p5",message:"Y sí, también «baba» JAJA. No sé cómo terminamos llamándonos así, pero ya es parte de nuestro idioma."},
+    {label:"Poste y jirafa",symbol:"🪐",className:"p6",message:"Y desde tu lado del universo están el poste, la jirafa y tu príncipe azul. No serán los apodos más elegantes, pero son nuestros."}
+  ];
+
+  planets.forEach(planet=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="universe-planet "+planet.className;
+    button.innerHTML="<span>"+planet.symbol+"</span>"+planet.label;
+    button.setAttribute("aria-label","Descubrir "+planet.label);
+    button.addEventListener("click",()=>{
+      message.textContent=planet.message;
+    });
+    orbit.appendChild(button);
+  });
+
+  const message=document.createElement("div");
+  message.className="universe-message";
+  message.setAttribute("aria-live","polite");
+  message.textContent="En el centro de todo están «nosotros». Toca cada planeta y descubre un pedacito de nuestro idioma. ♡";
+
+  const hint=document.createElement("p");
+  hint.className="universe-hint";
+  hint.textContent="Cada planeta guarda un apodo, una broma o un pedacito de nuestra historia. ✦";
+
+  scene.append(heading,orbit,message,hint);
+  container.appendChild(scene);
+}
+
+
 function appendSongs(container){
   const playlist=document.createElement("div");
   playlist.className="playlist";
@@ -1390,6 +1592,10 @@ function openDay(day){
     const p=document.createElement("p");
     p.textContent=item.text;
     content.appendChild(p);
+  }
+
+  if(item.type==="universe"){
+    appendUniverse(content);
   }
 
   if(item.type==="day9-question"){
