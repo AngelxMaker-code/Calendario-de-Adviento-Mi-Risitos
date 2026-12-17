@@ -426,6 +426,37 @@ footer {
   gap:8px;
   margin:12px 0;
 }
+.day17-music-card {
+  width:min(280px,100%);
+  margin:16px auto 12px;
+  padding:10px;
+  border:1px solid #e7c9c5;
+  border-radius:16px;
+  background:rgba(255,248,239,.82);
+  box-shadow:0 4px 12px #8b536018;
+  text-align:center;
+}
+.day17-music-button {
+  display:block;
+  width:100%;
+  padding:10px 14px;
+  border:1px solid var(--gold);
+  border-radius:25px;
+  background:rgba(255,255,255,.65);
+  color:var(--wine);
+  text-decoration:none;
+  font:12px Arial,sans-serif;
+  transition:.2s;
+}
+.day17-music-button:hover {
+  background:#f5e6e2;
+  transform:translateY(-2px);
+}
+.day17-music-caption {
+  margin-top:8px;
+  color:#956b70;
+  font:11px Arial,sans-serif;
+}
 .day17-option {
   width:100%;
   padding:12px 13px;
@@ -2013,66 +2044,45 @@ function appendDay17Secrets(container){
 
   const prompt=document.createElement("p");
   prompt.className="day17-question";
-  prompt.textContent="¿Cómo quieres escucharla? ♡";
+  prompt.textContent="Una canción para acompañarte ♡";
 
   const options=document.createElement("div");
   options.className="day17-options";
 
   const playerWrap=document.createElement("div");
   playerWrap.className="day17-player-wrap";
-  const playerNote=document.createElement("p");
-  playerNote.className="day17-player-note";
-  playerNote.textContent="La reproducción comienza cuando eliges una opción. Puedes pausarla desde los controles de YouTube.";
 
-  function stopAndClearPlayer(){
-    playerWrap.classList.remove("show","visible-player");
-    playerWrap.innerHTML="";
-  }
-
-  function chooseListeningMode(mode,button){
-    options.querySelectorAll(".day17-option").forEach(option=>option.classList.remove("active"));
-    button.classList.add("active");
-    stopAndClearPlayer();
-
-    if(mode==="silent"){
-      const note=document.createElement("p");
-      note.className="day17-player-note";
-      note.textContent="Perfecto. Puedes leer tranquilamente y escucharla cuando quieras volver a este día. ♡";
-      playerWrap.appendChild(note);
-      playerWrap.classList.add("show");
-      return;
-    }
-
-    const iframe=document.createElement("iframe");
-    iframe.title="Secrets — OneRepublic";
-    iframe.src="https://www.youtube.com/embed/DkBJZaYjpEs?autoplay=1&playsinline=1&rel=0&controls=1";
-    iframe.allow="autoplay; encrypted-media; picture-in-picture";
-    iframe.referrerPolicy="strict-origin-when-cross-origin";
-    iframe.allowFullscreen=true;
-    playerWrap.append(iframe,playerNote);
-    if(mode==="visible") playerWrap.classList.add("visible-player");
-    playerWrap.classList.add("show");
-  }
-
-  const backgroundButton=document.createElement("button");
-  backgroundButton.type="button";
-  backgroundButton.className="day17-option";
-  backgroundButton.innerHTML="♫ Escuchar mientras leo <span>Un reproductor compacto acompaña la carta.</span>";
-  backgroundButton.addEventListener("click",()=>chooseListeningMode("background",backgroundButton));
-
-  const visibleButton=document.createElement("button");
-  visibleButton.type="button";
-  visibleButton.className="day17-option";
-  visibleButton.innerHTML="▶ Reproductor visible <span>Quiero ver el reproductor y controlar la canción.</span>";
-  visibleButton.addEventListener("click",()=>chooseListeningMode("visible",visibleButton));
+  const youtubeUrl="https://www.youtube.com/watch?v=DkBJZaYjpEs";
+  const musicCard=document.createElement("div");
+  musicCard.className="day17-music-card";
+  const musicLink=document.createElement("a");
+  musicLink.className="day17-music-button";
+  musicLink.href=youtubeUrl;
+  musicLink.target="_blank";
+  musicLink.rel="noopener noreferrer";
+  musicLink.textContent="♫ ¿Quieres escuchar Secrets?";
+  musicLink.addEventListener("click",pauseBackgroundMusic);
+  const musicCaption=document.createElement("div");
+  musicCaption.className="day17-music-caption";
+  musicCaption.textContent="Secrets · OneRepublic ♡";
+  musicCard.append(musicLink,musicCaption);
 
   const silentButton=document.createElement("button");
   silentButton.type="button";
   silentButton.className="day17-option";
   silentButton.innerHTML="♡ Leer en silencio <span>Prefiero leer primero y escuchar después.</span>";
-  silentButton.addEventListener("click",()=>chooseListeningMode("silent",silentButton));
+  silentButton.addEventListener("click",()=>{
+    options.querySelectorAll(".day17-option").forEach(option=>option.classList.remove("active"));
+    silentButton.classList.add("active");
+    playerWrap.innerHTML="";
+    const note=document.createElement("p");
+    note.className="day17-player-note";
+    note.textContent="Perfecto. Puedes leer tranquilamente y escucharla cuando quieras volver a este día. ♡";
+    playerWrap.appendChild(note);
+    playerWrap.classList.add("show");
+  });
 
-  options.append(backgroundButton,visibleButton,silentButton);
+  options.append(silentButton);
 
   const response=document.createElement("div");
   response.className="day17-response";
@@ -2147,10 +2157,9 @@ function appendDay17Secrets(container){
 
   actions.append(saveButton,clearButton);
   response.append(responseHeading,explanation,songLabel,songInput,reasonLabel,reasonInput,actions,status,storageNote);
-  intro.append(miniatures,prompt,options,playerWrap);
+  intro.append(miniatures,prompt,musicCard,options,playerWrap);
   container.append(intro,response);
 }
-
 function stopDay17Music(){
   const player=document.querySelector(".day17-player-wrap");
   if(player) player.innerHTML="";
