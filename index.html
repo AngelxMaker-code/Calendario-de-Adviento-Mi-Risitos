@@ -362,6 +362,178 @@ footer {
   box-shadow:0 5px 18px #8b536022;
 }
 
+
+/* EXPERIENCIA MUSICAL DEL DÍA 17: SECRETS */
+.day17-intro {
+  margin:18px 0 14px;
+  padding:15px;
+  border:1px solid #e7c9c5;
+  border-radius:16px;
+  background:linear-gradient(145deg,#fffaf5,#f7e9e5);
+}
+.day17-miniatures {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-bottom:14px;
+}
+.day17-mini-card {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+  padding:8px;
+  border:1px solid #ead5ce;
+  border-radius:12px;
+  background:rgba(255,255,255,.72);
+  text-align:left;
+}
+.day17-mini-card img,
+.day17-mini-art {
+  flex:0 0 58px;
+  width:58px;
+  height:58px;
+  object-fit:cover;
+  border-radius:8px;
+}
+.day17-mini-art {
+  display:grid;
+  place-items:center;
+  background:linear-gradient(145deg,#3b3153,#9675a5);
+  color:#fff4e8;
+  font-size:25px;
+}
+.day17-mini-copy { min-width:0; }
+.day17-mini-copy strong {
+  display:block;
+  color:var(--wine);
+  font:12px/1.35 Arial,sans-serif;
+}
+.day17-mini-copy span {
+  display:block;
+  margin-top:4px;
+  color:#956b70;
+  font:10px/1.4 Arial,sans-serif;
+}
+.day17-question {
+  margin:17px 0 9px;
+  color:var(--wine);
+  font:17px Georgia,serif;
+  text-align:center;
+}
+.day17-options {
+  display:grid;
+  gap:8px;
+  margin:12px 0;
+}
+.day17-option {
+  width:100%;
+  padding:12px 13px;
+  border:1px solid #e2c5bd;
+  border-radius:12px;
+  background:#fffdf9;
+  color:var(--wine);
+  cursor:pointer;
+  text-align:left;
+  font:13px Arial,sans-serif;
+  transition:.2s;
+}
+.day17-option:hover,
+.day17-option.active {
+  border-color:var(--gold);
+  background:#f8ece8;
+  box-shadow:0 3px 10px #8b536018;
+}
+.day17-option span {
+  display:block;
+  margin-top:4px;
+  color:#956b70;
+  font-size:11px;
+  line-height:1.45;
+}
+.day17-player-wrap {
+  display:none;
+  margin:12px 0;
+  padding:9px;
+  border:1px solid #e7c9c5;
+  border-radius:13px;
+  background:#fffaf5;
+}
+.day17-player-wrap.show { display:block; }
+.day17-player-wrap iframe {
+  display:block;
+  width:100%;
+  height:160px;
+  border:0;
+  border-radius:8px;
+}
+.day17-player-wrap.visible-player iframe { height:205px; }
+.day17-player-note {
+  margin:8px 2px 0;
+  color:#956b70;
+  font:10px/1.5 Arial,sans-serif;
+  text-align:center;
+}
+.day17-response {
+  margin:18px 0 8px;
+  padding:15px;
+  border:1px solid #e7c9c5;
+  border-radius:15px;
+  background:linear-gradient(145deg,#fffaf5,#f8e8e5);
+  text-align:left;
+}
+.day17-response label {
+  display:block;
+  margin:10px 0 6px;
+  color:var(--wine);
+  font:12px Arial,sans-serif;
+}
+.day17-response input,
+.day17-response textarea {
+  display:block;
+  width:100%;
+  padding:11px 12px;
+  border:1px solid #e2c5bd;
+  border-radius:10px;
+  outline:none;
+  background:#fffdf9;
+  color:var(--ink);
+  font:14px Georgia,serif;
+}
+.day17-response textarea { min-height:85px; resize:vertical; }
+.day17-response input:focus,
+.day17-response textarea:focus { border-color:#c28a91; box-shadow:0 0 0 3px #d98e9e22; }
+.day17-response-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:11px; }
+.day17-save,
+.day17-clear {
+  flex:1 1 130px;
+  padding:10px 12px;
+  border:1px solid var(--gold);
+  border-radius:22px;
+  background:var(--wine);
+  color:#fff8ef;
+  cursor:pointer;
+  font:12px Arial,sans-serif;
+}
+.day17-clear { background:#fffdf9; color:var(--wine); }
+.day17-status {
+  min-height:17px;
+  margin:9px 0 0;
+  color:#956b70;
+  font:11px/1.5 Arial,sans-serif;
+  text-align:center;
+}
+.day17-storage-note {
+  margin:8px 0 0;
+  color:#a47d7b;
+  font:10px/1.5 Arial,sans-serif;
+  text-align:center;
+}
+@media(max-width:430px) {
+  .day17-miniatures { grid-template-columns:1fr; }
+  .day17-player-wrap iframe { height:145px; }
+}
+
 /* PREGUNTA INTERACTIVA DEL DÍA 9 */
 .day9-question-card {
   margin:22px 0 8px;
@@ -1389,8 +1561,17 @@ Con cariño, para ti y para todas las personas que llevas en tu corazón. ♡`
     type:"flowers"
   },
   {
-    title:"Un reto de hoy",
-    text:"Hoy tenemos un reto: envíame una canción que describa cómo te sientes hoy y yo te enviaré la mía. Después nos contamos por qué elegimos cada una. ♡"
+    title:"Secrets — Una canción de mi mundo para ti ♡",
+    text:`Mi pequeña honeybee:
+
+Hoy quiero compartirte una canción que significa bastante para mí: *Secrets*, de OneRepublic. Es una canción que me gusta muchísimo y que tiene un lugar especial entre mis gustos porque está relacionada con una de mis películas favoritas: *El Aprendiz de Brujo* (2010).
+
+Es una de esas películas que podría volver a ver muchas veces sin cansarme, y escuchar esta canción me hace recordar lo mucho que me gusta ese mundo de fantasía y aventura. Por eso quería compartirla contigo.
+
+También me gusta la idea de que conozcas esas pequeñas partes de mi mundo: las películas que disfruto, las canciones que escucho y esos detalles que quizás parecen sencillos, pero que para mí tienen un significado especial. Así como quiero conocer cada vez más tus gustos, tus canciones favoritas y las cosas que te hacen ilusión.
+
+Quizás después de hoy, cuando vuelvas a escuchar *Secrets*, también te acuerdes de este pequeño rincón de nuestro calendario. ♡`,
+    type:"day17-secrets"
   },
   {
     title:"Lo que viene",
@@ -1786,12 +1967,203 @@ function appendSongs(container){
 }
 
 
+
+/* =================================
+   EXPERIENCIA DEL DÍA 17: SECRETS
+================================= */
+
+const day17StorageKey="calendario24_dia17_secrets_respuesta";
+
+function appendDay17Secrets(container){
+  const intro=document.createElement("div");
+  intro.className="day17-intro";
+
+  const miniatures=document.createElement("div");
+  miniatures.className="day17-miniatures";
+
+  const movieCard=document.createElement("div");
+  movieCard.className="day17-mini-card";
+  const movieArt=document.createElement("div");
+  movieArt.className="day17-mini-art";
+  movieArt.textContent="✦";
+  const movieCopy=document.createElement("div");
+  movieCopy.className="day17-mini-copy";
+  const movieTitle=document.createElement("strong");
+  movieTitle.textContent="El Aprendiz de Brujo";
+  const movieSubtitle=document.createElement("span");
+  movieSubtitle.textContent="Película favorita · 2010";
+  movieCopy.append(movieTitle,movieSubtitle);
+  movieCard.append(movieArt,movieCopy);
+
+  const songCard=document.createElement("div");
+  songCard.className="day17-mini-card";
+  const songArt=document.createElement("img");
+  songArt.src="https://img.youtube.com/vi/DkBJZaYjpEs/hqdefault.jpg";
+  songArt.alt="Imagen de Secrets de OneRepublic";
+  songArt.loading="lazy";
+  const songCopy=document.createElement("div");
+  songCopy.className="day17-mini-copy";
+  const songTitle=document.createElement("strong");
+  songTitle.textContent="Secrets";
+  const songSubtitle=document.createElement("span");
+  songSubtitle.textContent="OneRepublic · Mi canción para ti";
+  songCopy.append(songTitle,songSubtitle);
+  songCard.append(songArt,songCopy);
+  miniatures.append(movieCard,songCard);
+
+  const prompt=document.createElement("p");
+  prompt.className="day17-question";
+  prompt.textContent="¿Cómo quieres escucharla? ♡";
+
+  const options=document.createElement("div");
+  options.className="day17-options";
+
+  const playerWrap=document.createElement("div");
+  playerWrap.className="day17-player-wrap";
+  const playerNote=document.createElement("p");
+  playerNote.className="day17-player-note";
+  playerNote.textContent="La reproducción comienza cuando eliges una opción. Puedes pausarla desde los controles de YouTube.";
+
+  function stopAndClearPlayer(){
+    playerWrap.classList.remove("show","visible-player");
+    playerWrap.innerHTML="";
+  }
+
+  function chooseListeningMode(mode,button){
+    options.querySelectorAll(".day17-option").forEach(option=>option.classList.remove("active"));
+    button.classList.add("active");
+    stopAndClearPlayer();
+
+    if(mode==="silent"){
+      const note=document.createElement("p");
+      note.className="day17-player-note";
+      note.textContent="Perfecto. Puedes leer tranquilamente y escucharla cuando quieras volver a este día. ♡";
+      playerWrap.appendChild(note);
+      playerWrap.classList.add("show");
+      return;
+    }
+
+    const iframe=document.createElement("iframe");
+    iframe.title="Secrets — OneRepublic";
+    iframe.src="https://www.youtube.com/embed/DkBJZaYjpEs?autoplay=1&playsinline=1&rel=0&controls=1";
+    iframe.allow="autoplay; encrypted-media; picture-in-picture";
+    iframe.referrerPolicy="strict-origin-when-cross-origin";
+    iframe.allowFullscreen=true;
+    playerWrap.append(iframe,playerNote);
+    if(mode==="visible") playerWrap.classList.add("visible-player");
+    playerWrap.classList.add("show");
+  }
+
+  const backgroundButton=document.createElement("button");
+  backgroundButton.type="button";
+  backgroundButton.className="day17-option";
+  backgroundButton.innerHTML="♫ Escuchar mientras leo <span>Un reproductor compacto acompaña la carta.</span>";
+  backgroundButton.addEventListener("click",()=>chooseListeningMode("background",backgroundButton));
+
+  const visibleButton=document.createElement("button");
+  visibleButton.type="button";
+  visibleButton.className="day17-option";
+  visibleButton.innerHTML="▶ Reproductor visible <span>Quiero ver el reproductor y controlar la canción.</span>";
+  visibleButton.addEventListener("click",()=>chooseListeningMode("visible",visibleButton));
+
+  const silentButton=document.createElement("button");
+  silentButton.type="button";
+  silentButton.className="day17-option";
+  silentButton.innerHTML="♡ Leer en silencio <span>Prefiero leer primero y escuchar después.</span>";
+  silentButton.addEventListener("click",()=>chooseListeningMode("silent",silentButton));
+
+  options.append(backgroundButton,visibleButton,silentButton);
+
+  const response=document.createElement("div");
+  response.className="day17-response";
+  const responseHeading=document.createElement("p");
+  responseHeading.className="day17-question";
+  responseHeading.textContent="Ahora quiero conocer una canción de tu mundo ♡";
+  const explanation=document.createElement("p");
+  explanation.style.cssText="font:13px/1.6 Georgia,serif;color:var(--ink);text-align:center;margin:0 0 12px";
+  explanation.textContent="Si tuvieras que dedicarme una canción, ¿cuál escogerías? Puede ser una que te recuerde a mí, a nosotros o que simplemente quieras que escuche.";
+
+  const songLabel=document.createElement("label");
+  songLabel.textContent="Tu canción y su artista";
+  const songInput=document.createElement("input");
+  songInput.type="text";
+  songInput.placeholder="Nombre de la canción — artista";
+  songInput.maxLength=140;
+
+  const reasonLabel=document.createElement("label");
+  reasonLabel.textContent="¿Por qué escogiste esa canción?";
+  const reasonInput=document.createElement("textarea");
+  reasonInput.placeholder="Cuéntame qué te recuerda o por qué quieres dedicármela...";
+  reasonInput.maxLength=1200;
+
+  const actions=document.createElement("div");
+  actions.className="day17-response-actions";
+  const saveButton=document.createElement("button");
+  saveButton.type="button";
+  saveButton.className="day17-save";
+  saveButton.textContent="Guardar mi dedicatoria ♡";
+  const clearButton=document.createElement("button");
+  clearButton.type="button";
+  clearButton.className="day17-clear";
+  clearButton.textContent="Borrar respuesta";
+  const status=document.createElement("p");
+  status.className="day17-status";
+  status.setAttribute("aria-live","polite");
+  const storageNote=document.createElement("p");
+  storageNote.className="day17-storage-note";
+  storageNote.textContent="La respuesta queda guardada en este navegador y dispositivo; no se envía automáticamente.";
+
+  try{
+    const saved=JSON.parse(localStorage.getItem(day17StorageKey)||"null");
+    if(saved){
+      songInput.value=saved.song||"";
+      reasonInput.value=saved.reason||"";
+      status.textContent="Tu dedicatoria guardada está aquí. Puedes editarla cuando quieras. ♡";
+    }
+  }catch(error){
+    status.textContent="No se pudo recuperar una respuesta guardada en este navegador.";
+  }
+
+  saveButton.addEventListener("click",()=>{
+    if(!songInput.value.trim()){
+      status.textContent="Escribe primero el nombre de tu canción. ♡";
+      songInput.focus();
+      return;
+    }
+    try{
+      localStorage.setItem(day17StorageKey,JSON.stringify({song:songInput.value.trim(),reason:reasonInput.value.trim()}));
+      status.textContent="¡Tu dedicatoria quedó guardada en este dispositivo! ♡";
+    }catch(error){
+      status.textContent="No se pudo guardar. Revisa la configuración de almacenamiento del navegador.";
+    }
+  });
+
+  clearButton.addEventListener("click",()=>{
+    songInput.value="";
+    reasonInput.value="";
+    try{localStorage.removeItem(day17StorageKey);}catch(error){}
+    status.textContent="Tu respuesta se borró de este navegador.";
+  });
+
+  actions.append(saveButton,clearButton);
+  response.append(responseHeading,explanation,songLabel,songInput,reasonLabel,reasonInput,actions,status,storageNote);
+  intro.append(miniatures,prompt,options,playerWrap);
+  container.append(intro,response);
+}
+
+function stopDay17Music(){
+  const player=document.querySelector(".day17-player-wrap");
+  if(player) player.innerHTML="";
+}
+
+
 /* =================================
    ABRIR LOS DÍAS
 ================================= */
 
 function openDay(day){
   const item=surprises[day-1];
+  if(item.type==="day17-secrets") pauseBackgroundMusic();
 
   document.getElementById("modalDate").textContent=`Día ${day} · Diciembre`;
   document.getElementById("modalTitle").textContent=item.title;
@@ -1813,6 +2185,10 @@ function openDay(day){
 
   if(item.type==="day14"){
     appendDay14(content);
+  }
+
+  if(item.type==="day17-secrets"){
+    appendDay17Secrets(content);
   }
 
   if(item.type==="day9-question"){
@@ -1870,6 +2246,7 @@ function openDay(day){
 ================================= */
 
 function closeModal(){
+  stopDay17Music();
   document.getElementById("modal").classList.remove("show");
 }
 
