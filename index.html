@@ -1120,6 +1120,146 @@ footer {
   }
 }
 
+
+
+/* DÍA 19: ABRAZO A DISTANCIA */
+.day19-hug-card {
+  margin:20px 0 8px;
+  padding:18px 14px;
+  border:1px solid #e7c9c5;
+  border-radius:18px;
+  background:linear-gradient(155deg,#fffaf5,#f7e7e5);
+  text-align:center;
+  overflow:hidden;
+}
+.day19-hug-kicker {
+  margin:0 0 5px;
+  color:#a36d70;
+  font:10px Arial,sans-serif;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.day19-hug-stage {
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  gap:62px;
+  height:155px;
+  margin:8px auto 12px;
+  max-width:310px;
+  border-radius:16px;
+  background:radial-gradient(ellipse at 50% 100%,#f1d7d1 0,rgba(241,215,209,0) 68%);
+}
+.day19-person {
+  position:relative;
+  width:66px;
+  height:112px;
+  flex:0 0 66px;
+  transform:translateX(0);
+  transition:transform .9s cubic-bezier(.2,.8,.2,1);
+}
+.day19-person .head {
+  position:absolute;
+  top:4px;
+  left:18px;
+  width:31px;
+  height:31px;
+  border:2px solid #fff8ef;
+  border-radius:50%;
+  background:#e7b7a7;
+  box-shadow:0 2px 5px #593b4020;
+}
+.day19-person .body {
+  position:absolute;
+  left:11px;
+  top:39px;
+  width:45px;
+  height:67px;
+  border:2px solid #fff8ef;
+  border-radius:19px 19px 12px 12px;
+  background:linear-gradient(160deg,#a95b70,#762d43);
+  box-shadow:0 4px 9px #593b4020;
+}
+.day19-person.right .body { background:linear-gradient(160deg,#e2b985,#b98755); }
+.day19-person:after {
+  content:"";
+  position:absolute;
+  z-index:2;
+  top:48px;
+  left:42px;
+  width:34px;
+  height:13px;
+  border:5px solid #d99b91;
+  border-left:0;
+  border-radius:0 18px 18px 0;
+  transform:rotate(13deg);
+  transform-origin:left center;
+  transition:transform .8s ease;
+}
+.day19-person.right:after {
+  left:-10px;
+  border:5px solid #d99b91;
+  border-right:0;
+  border-radius:18px 0 0 18px;
+  transform:rotate(-13deg);
+  transform-origin:right center;
+}
+.day19-hug-stage.hugging .day19-person.left { transform:translateX(37px); }
+.day19-hug-stage.hugging .day19-person.right { transform:translateX(-37px); }
+.day19-hug-stage.hugging .day19-person.left:after { transform:rotate(-42deg) translateY(3px); }
+.day19-hug-stage.hugging .day19-person.right:after { transform:rotate(42deg) translateY(3px); }
+.day19-hug-heart {
+  position:absolute;
+  z-index:3;
+  left:50%;
+  top:26px;
+  color:#b75c76;
+  font-size:25px;
+  opacity:0;
+  transform:translate(-50%,12px) scale(.5);
+  pointer-events:none;
+}
+.day19-hug-stage.hugging .day19-hug-heart { animation:day19Heart 1.2s ease .35s both; }
+@keyframes day19Heart {
+  0% { opacity:0; transform:translate(-50%,12px) scale(.5); }
+  35% { opacity:1; transform:translate(-50%,-4px) scale(1.2); }
+  100% { opacity:0; transform:translate(-50%,-35px) scale(1); }
+}
+.day19-hug-button {
+  display:inline-block;
+  margin:4px auto 0;
+  padding:12px 20px;
+  border:1px solid var(--gold);
+  border-radius:26px;
+  background:var(--wine);
+  color:#fff8ef;
+  cursor:pointer;
+  font:13px Arial,sans-serif;
+  transition:transform .2s,background .2s;
+}
+.day19-hug-button:hover { transform:translateY(-2px);background:#91445d; }
+.day19-hug-message {
+  min-height:74px;
+  margin:15px 0 0;
+  padding:13px;
+  border:1px solid #ead5ce;
+  border-radius:13px;
+  background:rgba(255,255,255,.72);
+  color:#704653;
+  font:14px/1.7 Georgia,serif;
+  text-align:center;
+}
+.day19-hug-note {
+  margin:10px 0 0;
+  color:#a47d7b;
+  font:10px/1.5 Arial,sans-serif;
+}
+@media(prefers-reduced-motion:reduce) {
+  .day19-person,.day19-person:after { transition:none; }
+  .day19-hug-stage.hugging .day19-hug-heart { animation:none;opacity:1; }
+}
+
 @media(prefers-reduced-motion:reduce) {
   .sparkle { animation:none; display:none; }
   .floating-photo { animation:none; }
@@ -1678,9 +1818,15 @@ Con todo mi cariño, para mi pequeña honeybee. ♡`,
     type:"day18-dreams"
   },
   {
-    title:"Un abrazo a distancia",
-    text:"Te mando este detalle a distancia con todo mi cariño para recordarte que estoy cerca de ti. Cierra los ojos un segundo y siente este abrazo que va directo para ti, mi honeybee. ♡",
-    type:"extra19"
+    title:"Un abrazo a distancia ♡",
+    text:`Mi pequeña honeybee:
+
+Hoy quería darte algo que no puedo envolverte ni entregar en persona, pero que espero que puedas sentir de alguna manera: un abrazo.
+
+A veces uno no necesita que le solucionen todo ni que le den mil consejos. A veces basta con sentir que alguien está ahí, que puede escucharte y acompañarte un ratito. Así que esta pequeña sorpresa es mi versión de un abrazo psicológico: unas palabras para recordarte que mereces cariño, tranquilidad y un espacio donde puedas ser tú, incluso en los días complicados.
+
+Presiona el botón cuando estés lista. ♡`,
+    type:"day19-hug"
   },
   {
     title:"Gracias por este año",
@@ -2313,6 +2459,69 @@ function stopDay17Music(){
 }
 
 
+function appendDay19Hug(container){
+  const card=document.createElement("section");
+  card.className="day19-hug-card";
+
+  const kicker=document.createElement("p");
+  kicker.className="day19-hug-kicker";
+  kicker.textContent="Un abrazo que viaja hasta ti ♡";
+
+  const stage=document.createElement("div");
+  stage.className="day19-hug-stage";
+  stage.setAttribute("aria-label","Dos personitas acercándose para darse un abrazo");
+
+  const left=document.createElement("div");
+  left.className="day19-person left";
+  const leftHead=document.createElement("span");
+  leftHead.className="head";
+  const leftBody=document.createElement("span");
+  leftBody.className="body";
+  left.append(leftHead,leftBody);
+
+  const right=document.createElement("div");
+  right.className="day19-person right";
+  const rightHead=document.createElement("span");
+  rightHead.className="head";
+  const rightBody=document.createElement("span");
+  rightBody.className="body";
+  right.append(rightHead,rightBody);
+
+  const heart=document.createElement("span");
+  heart.className="day19-hug-heart";
+  heart.textContent="♡";
+  heart.setAttribute("aria-hidden","true");
+  stage.append(left,right,heart);
+
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="day19-hug-button";
+  button.textContent="Necesito un abrazo ♡";
+
+  const message=document.createElement("div");
+  message.className="day19-hug-message";
+  message.setAttribute("aria-live","polite");
+  message.textContent="Cuando quieras, presiona el botón. Este abrazo es para ti, mi niña.";
+
+  const note=document.createElement("p");
+  note.className="day19-hug-note";
+  note.textContent="No hace falta decir nada. Solo recibe este ratito de cariño. ♡";
+
+  let hugged=false;
+  button.addEventListener("click",()=>{
+    hugged=!hugged;
+    stage.classList.toggle("hugging",hugged);
+    button.textContent=hugged?"Quiero otro abrazo ♡":"Necesito un abrazo ♡";
+    message.textContent=hugged
+      ?"Aquí va: respira un poquito, suelta por un momento lo que te pesa y recuerda que no tienes que poder con todo hoy. No tienes que fingir estar bien para merecer cariño. Si necesitas hablar, también mereces que te escuchen. Te mando un abrazo larguito, mi pequeña honeybee. ♡"
+      :"El abrazo sigue aquí, esperando por ti. Presiona cuando quieras recibirlo otra vez. ♡";
+  });
+
+  card.append(kicker,stage,button,message,note);
+  container.appendChild(card);
+}
+
+
 /* =================================
    ABRIR LOS DÍAS
 ================================= */
@@ -2349,6 +2558,10 @@ function openDay(day){
 
   if(item.type==="day18-dreams"){
     appendDay18Dreams(content);
+  }
+
+  if(item.type==="day19-hug"){
+    appendDay19Hug(content);
   }
 
   if(item.type==="day9-question"){
