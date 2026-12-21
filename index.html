@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -1122,7 +1123,87 @@ footer {
 
 
 
-/* DÍA 19: ABRAZO A DISTANCIA */
+/* DÍA 20: RECUERDOS DEL AÑO */
+.day20-memory-card {
+  margin:20px 0 12px;
+  padding:16px 13px;
+  border:1px solid #e7c9c5;
+  border-radius:18px;
+  background:linear-gradient(155deg,#fffaf5,#f7e9e5);
+  box-shadow:0 5px 16px #8b536018;
+}
+.day20-memory-heading {
+  margin:0 0 5px;
+  color:var(--wine);
+  font:19px Georgia,serif;
+  text-align:center;
+}
+.day20-memory-note {
+  margin:0 0 14px;
+  color:#956b70;
+  font:11px/1.6 Arial,sans-serif;
+  text-align:center;
+}
+.day20-photos {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:14px;
+}
+.day20-photo-frame {
+  margin:0;
+  padding:8px 8px 11px;
+  border:1px solid #ead5ce;
+  border-radius:13px;
+  background:#fffdf9;
+  box-shadow:0 4px 12px #8b536018;
+}
+.day20-photo-frame img {
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:340px;
+  object-fit:contain;
+  border-radius:7px;
+  background:#f5ece7;
+}
+.day20-photo-frame figcaption {
+  margin-top:8px;
+  color:#956b70;
+  font:11px/1.5 Georgia,serif;
+  font-style:italic;
+  text-align:center;
+}
+.day20-song {
+  margin:15px 0 2px;
+  padding:14px 12px;
+  border:1px solid #e7c9c5;
+  border-radius:14px;
+  background:#fffaf5;
+  text-align:center;
+}
+.day20-song strong {
+  display:block;
+  color:var(--wine);
+  font:16px Georgia,serif;
+}
+.day20-song span {
+  display:block;
+  margin:5px 0 10px;
+  color:#956b70;
+  font:11px Arial,sans-serif;
+}
+.day20-song a {
+  display:inline-block;
+  padding:10px 16px;
+  border:1px solid var(--gold);
+  border-radius:24px;
+  background:var(--wine);
+  color:#fff8ef;
+  text-decoration:none;
+  font:12px Arial,sans-serif;
+}
+.day20-song a:hover { background:#91445d; }
+\n/* DÍA 19: ABRAZO A DISTANCIA */
 .day19-hug-card {
   margin:20px 0 8px;
   padding:18px 14px;
@@ -1829,8 +1910,27 @@ Presiona el botón cuando estés lista. ♡`,
     type:"day19-hug"
   },
   {
-    title:"Gracias por este año",
-    text:"Este año trajimos historias, aprendizajes, momentos de alegría y también conversaciones para entendernos mejor. Todo lo vivido —lo dulce y lo que nos hizo crecer— construyó lo que somos hoy."
+    title:"Gracias por este año ♡",
+    text:`Mi pequeña honeybee:
+
+¿Sabes? Si alguien me preguntara cómo resumiría este año, creo que me costaría muchísimo hacerlo. No porque no tenga qué decir, sino porque hay demasiados momentos, detalles y pequeñas historias que se fueron acumulando sin que nos diéramos cuenta.
+
+A veces vivimos los días pensando en lo que sigue y no nos detenemos a mirar todo lo que ya pasó. Pero cuando vuelvo la vista atrás, me doy cuenta de que este año está lleno de pequeños fragmentos: algunos los recordamos perfectamente, otros quizá se nos han escapado un poquito y seguramente hay varios que volverían a nuestra memoria apenas empezáramos a conversar sobre ellos.
+
+Y me gusta pensar que así se construye una historia: no solamente con los acontecimientos enormes, sino también con esos ratitos que parecían normales mientras sucedían. Un día cualquiera, una salida, una conversación, una risa inesperada o cualquier instante que terminó teniendo un lugar especial.
+
+Quise dejar estas dos fotografías aquí porque son parte de todos esos recuerdos. No representan todo nuestro año ni son los únicos momentos que valen la pena guardar; son simplemente dos pedacitos de una colección mucho más grande. Detrás de ellas hay muchísimas otras cosas que una cámara no podría capturar y que, aun así, forman parte de lo que vivimos.
+
+Me gustaría que algún día podamos volver a verlas y recordar qué estaba pasando, qué habíamos hecho ese día o qué detalles quizá ahora se nos olvidan. Tal vez nos riamos de algo que en su momento nos pareció normal, o descubramos que recordamos el mismo instante de maneras distintas. Creo que eso también es bonito: cada uno guarda su propia versión de los momentos que compartimos.
+
+Y mientras suena nuestra canción de hoy, quiero que sepas que me alegra tener tantos recuerdos a los que puedo regresar. No necesito escoger uno como el más importante ni intentar resumir todo en una sola imagen. Cada momento tuvo su propio lugar, y juntos forman una parte de este año que siempre voy a poder recordar con cariño.
+
+Gracias por haber compartido conmigo tantos pedacitos de este año, mi niña. Ojalá con el tiempo podamos mirar atrás y encontrar todavía más fotografías, anécdotas y canciones que nos hagan decir: «¿Te acuerdas de esto?».
+
+Si tuviera que guardar este año en algún lugar, no elegiría una sola fotografía ni un solo día. Me quedaría con todos esos pequeños momentos que, sin proponérselo, terminaron formando nuestra historia.
+
+Con muchísimo cariño, para mi pequeña honeybee. ♡`,
+    type:"day20-year"
   },
   {
     title:"Una cosa que quiero hacer contigo",
@@ -2528,7 +2628,7 @@ function appendDay19Hug(container){
 
 function openDay(day){
   const item=surprises[day-1];
-  if(item.type==="day17-secrets" || item.type==="day18-dreams") pauseBackgroundMusic();
+  if(item.type==="day17-secrets" || item.type==="day18-dreams" || item.type==="day20-year") pauseBackgroundMusic();
 
   document.getElementById("modalDate").textContent=`Día ${day} · Diciembre`;
   document.getElementById("modalTitle").textContent=item.title;
@@ -2562,6 +2662,10 @@ function openDay(day){
 
   if(item.type==="day19-hug"){
     appendDay19Hug(content);
+  }
+
+  if(item.type==="day20-year"){
+    appendDay20Year(content);
   }
 
   if(item.type==="day9-question"){
