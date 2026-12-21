@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -1192,18 +1191,25 @@ footer {
   color:#956b70;
   font:11px Arial,sans-serif;
 }
-.day20-song a {
-  display:inline-block;
-  padding:10px 16px;
-  border:1px solid var(--gold);
-  border-radius:24px;
-  background:var(--wine);
-  color:#fff8ef;
-  text-decoration:none;
-  font:12px Arial,sans-serif;
+.day20-player-wrap {
+  position:relative;
+  width:100%;
+  max-width:520px;
+  margin:12px auto 0;
+  aspect-ratio:16 / 9;
+  overflow:hidden;
+  border:1px solid #ead5ce;
+  border-radius:12px;
+  background:#211c2b;
 }
-.day20-song a:hover { background:#91445d; }
-\n/* DÍA 19: ABRAZO A DISTANCIA */
+.day20-player-wrap iframe {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+}
+/* DÍA 19: ABRAZO A DISTANCIA */
 .day19-hug-card {
   margin:20px 0 8px;
   padding:18px 14px;
@@ -2556,6 +2562,69 @@ function appendDay18Dreams(container){
 function stopDay17Music(){
   const player=document.querySelector(".day17-player-wrap");
   if(player) player.innerHTML="";
+}
+
+
+function appendDay20Year(container){
+  const card=document.createElement("section");
+  card.className="day20-memory-card";
+
+  const heading=document.createElement("h3");
+  heading.className="day20-memory-heading";
+  heading.textContent="Dos pedacitos de un año lleno de recuerdos ♡";
+
+  const note=document.createElement("p");
+  note.className="day20-memory-note";
+  note.textContent="Estas son solo dos fotografías entre muchísimos momentos que forman parte de nuestro año.";
+
+  const photos=document.createElement("div");
+  photos.className="day20-photos";
+
+  const memories=[
+    {url:"https://i.imgur.com/Imuz7DV.jpg",caption:"Uno de tantos recuerdos ♡",alt:"Fotografía de un recuerdo compartido"},
+    {url:"https://i.imgur.com/06FkUnX.jpg",caption:"Otro pedacito de nuestro año ♡",alt:"Fotografía de otro recuerdo compartido"}
+  ];
+
+  memories.forEach(memory=>{
+    const frame=document.createElement("figure");
+    frame.className="day20-photo-frame";
+    const img=document.createElement("img");
+    img.src=memory.url;
+    img.alt=memory.alt;
+    img.loading="lazy";
+    img.onerror=function(){
+      if(this.dataset.fallback!=="used"){
+        this.dataset.fallback="used";
+        this.src=memory.url.replace(/\.jpg$/i,".png");
+      }
+    };
+    const caption=document.createElement("figcaption");
+    caption.textContent=memory.caption;
+    frame.append(img,caption);
+    photos.appendChild(frame);
+  });
+
+  const song=document.createElement("div");
+  song.className="day20-song";
+  const songTitle=document.createElement("strong");
+  songTitle.textContent="Count on Me";
+  const artist=document.createElement("span");
+  artist.textContent="Bruno Mars · Nuestra canción de hoy ♡";
+  const playerWrap=document.createElement("div");
+  playerWrap.className="day20-player-wrap";
+  const player=document.createElement("iframe");
+  player.src="https://www.youtube.com/embed/R533DDds3RY?playsinline=1&rel=0";
+  player.title="Count on Me · Bruno Mars";
+  player.loading="lazy";
+  player.referrerPolicy="strict-origin-when-cross-origin";
+  player.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  player.allowFullscreen=true;
+  playerWrap.appendChild(player);
+  playerWrap.addEventListener("pointerdown",pauseBackgroundMusic,{once:true});
+
+  song.append(songTitle,artist,playerWrap);
+  card.append(heading,note,photos,song);
+  container.appendChild(card);
 }
 
 
