@@ -1353,6 +1353,49 @@ footer {
 }
 
 
+
+/* DÍA 22: EL MISTERIO DE LAS CUATRO ESTRELLAS */
+.day22-game{margin:20px 0 12px;padding:16px 13px;border:1px solid #cbb5d8;border-radius:19px;background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.85),transparent 42%),linear-gradient(155deg,#f4edf8,#eee5f2 58%,#f9eee9);box-shadow:0 6px 18px rgba(89,59,64,.10);text-align:center}
+.day22-hero{width:100%;min-height:145px;display:grid;place-items:center;margin-bottom:13px;border:1px solid #d8c4df;border-radius:15px;background:radial-gradient(circle at 50% 48%,#66517d 0,#342d50 48%,#1c2038 100%);color:#fff4dc;overflow:hidden;position:relative}
+.day22-hero:before{content:"✦   ·      ✧       ·   ✦      ·      ✧";position:absolute;top:15px;left:0;right:0;color:#f7e6bd;letter-spacing:7px;font-size:12px;opacity:.8}
+.day22-moon{font-size:48px;line-height:1.2;text-shadow:0 0 20px #f5d9ff}
+.day22-kicker{margin:0 0 6px;color:#92769e;font:10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.day22-heading{margin:0 0 7px;color:#654b70;font:23px Georgia,serif}
+.day22-intro{margin:0 auto 15px;max-width:390px;color:#715e78;font:13px/1.7 Georgia,serif}
+.day22-progress{display:flex;justify-content:center;gap:9px;margin:14px 0}
+.day22-star{width:35px;height:35px;display:grid;place-items:center;border:1px solid #cdb9d7;border-radius:50%;background:#fffafc;color:#b5a3bd;font-size:17px;transition:transform .25s,background .25s,color .25s,box-shadow .25s}
+.day22-star.found{background:#ead9a9;border-color:#d5b66f;color:#80602d;transform:translateY(-2px);box-shadow:0 0 13px #d9bd7b70}
+.day22-challenge{padding:16px 13px;border:1px solid #d9c9df;border-radius:15px;background:rgba(255,253,255,.82);text-align:left}
+.day22-level{display:block;margin-bottom:7px;color:#9b7ca5;font:10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;text-align:center}
+.day22-challenge-title{margin:0 0 12px;color:#654b70;font:21px Georgia,serif;text-align:center}
+.day22-question{margin:0 0 13px;color:#66566d;font:14px/1.7 Georgia,serif;text-align:center}
+.day22-sequence{margin:8px 0 14px;color:#886a9a;font:27px Arial,sans-serif;letter-spacing:5px;text-align:center}
+.day22-options{display:grid;gap:8px}
+.day22-option{width:100%;padding:12px 13px;border:1px solid #d8c7de;border-radius:11px;background:#fff;color:#654b70;cursor:pointer;text-align:left;font:13px Arial,sans-serif;transition:background .2s,border-color .2s,transform .2s}
+.day22-option:hover:not(:disabled){background:#f5edf8;border-color:#ad8db9;transform:translateY(-1px)}
+.day22-option:disabled{cursor:default;opacity:.75}
+.day22-feedback{min-height:22px;margin:12px 0 0;color:#8b648e;font:12px/1.6 Arial,sans-serif;text-align:center}
+.day22-hint{display:none;margin:9px 0 0;padding:10px;border-radius:10px;background:#f5edf8;color:#795f83;font:12px/1.6 Georgia,serif}
+.day22-hint.show{display:block}
+.day22-success{display:none;margin-top:12px;padding:13px 11px;border:1px solid #dfc98f;border-radius:12px;background:#fff9e9;text-align:center}
+.day22-success.show{display:block;animation:day22Appear .45s ease both}
+.day22-success strong{display:block;margin-bottom:6px;color:#80602d;font:16px Georgia,serif}
+.day22-success p{margin:0 0 10px;color:#816c55;font:12px/1.5 Arial,sans-serif}
+.day22-next{border:1px solid #b99ac5;border-radius:22px;padding:10px 17px;background:#71547f;color:#fff9ff;cursor:pointer;font:12px Arial,sans-serif}
+.day22-final{display:none;margin-top:13px;padding:18px 14px;border:1px solid #d8c2df;border-radius:15px;background:linear-gradient(145deg,#fffaff,#f3eaf6);text-align:center}
+.day22-final.show{display:block;animation:day22Appear .7s ease both}
+.day22-final-stars{margin:0 0 8px;color:#b28d54;font-size:23px;letter-spacing:6px}
+.day22-final h4{margin:0 0 13px;color:#654b70;font:23px Georgia,serif}
+.day22-final p{margin:0 0 12px;color:#6f5d75;font:14px/1.8 Georgia,serif;text-align:left}
+.day22-final-note{margin:14px 0 0!important;color:#9a7a9e!important;font:italic 18px Georgia,serif!important;text-align:center!important}
+.day22-date{margin:15px 0 2px;color:#98734b;font:22px Georgia,serif;letter-spacing:2px}
+.day22-song{margin:17px 0 0;padding:13px 11px;border:1px solid #d8c7de;border-radius:14px;background:rgba(255,253,255,.82);text-align:center}
+.day22-song strong{display:block;color:#654b70;font:17px Georgia,serif}
+.day22-song span{display:block;margin:5px 0 10px;color:#92769e;font:11px Arial,sans-serif}
+.day22-song iframe{display:block;width:100%;height:190px;border:0;border-radius:9px}
+@keyframes day22Appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.day22-star,.day22-option,.day22-success,.day22-final{transition:none;animation:none}}
+
 /* DÍA 21: PLANES QUE QUEREMOS CUMPLIR JUNTOS */
 .day21-card {
   margin:20px 0 10px;
@@ -2133,8 +2176,9 @@ Con muchísimo cariño, para mi pequeña honeybee. ♡`,
     type:"day21-plans"
   },
   {
-    title:"Tu regalo",
-    text:"Hoy tienes un regalo especial pensado para ti: [describe aquí tu detalle físico o carta].\n\nLo preparé con mucho cariño porque quería verte sonreír. 🎁"
+    title:"El misterio de las cuatro estrellas",
+    text:"",
+    type:"day22-treasure"
   },
   {
     title:"Casi Navidad",
@@ -2154,7 +2198,7 @@ Con muchísimo cariño, para mi pequeña honeybee. ♡`,
 const symbols=[
   "✦","♡","❄","♪","✧","▧","❀","♡",
   "☾","✦","❀","♡","✉","☆","✧","♡",
-  "❄","✦","♡","☾","✧","🎁","☆","♥"
+  "❄","✦","♡","☾","✧","✦","☆","♥"
 ];
 
 
@@ -2895,6 +2939,68 @@ function appendDay21Plans(container){
   container.appendChild(card);
 }
 
+
+function appendDay22Treasure(container){
+  const challenges=[
+    {title:"El acertijo",question:"Tengo agujas, pero no sé coser. Tengo números, pero no sé contar. ¿Qué soy?",options:["Un reloj","Un libro","Un espejo"],correct:0,hint:"Puedes encontrarme en una pared o llevarme en la muñeca.",success:"¡Primera estrella recuperada! Una buena observadora. ♡"},
+    {title:"La secuencia",question:"Mira con atención los símbolos. ¿Cuál debería aparecer después?",sequence:"⭐　🌙　⭐　🌙　?",options:["☀️ Sol","⭐ Estrella","💗 Corazón"],correct:1,hint:"Los dos símbolos se van alternando: uno y luego el otro.",success:"¡Segunda estrella recuperada! Tu memoria está brillando. ♡"},
+    {title:"El código secreto",question:"Cada número representa una letra: A = 1, B = 2, C = 3… ¿Qué palabra forman estos números?",sequence:"3  —  1  —  19  —  1",options:["LUNA","CASA","ROSA"],correct:1,hint:"Convierte cada número en su letra correspondiente del abecedario.",success:"¡Tercera estrella recuperada! Código descifrado. ♡"},
+    {title:"La última estrella",question:"Cuanto más me quitas, más grande me vuelvo. ¿Qué soy?",options:["Una sombra","Un agujero","Una nube"],correct:1,hint:"A veces aparece en la tierra, en una pared o incluso en una prenda.",success:"¡La cuarta estrella ha vuelto al cielo! Lo conseguiste. ♡"}
+  ];
+  const card=document.createElement("section");card.className="day22-game";
+  const hero=document.createElement("div");hero.className="day22-hero";
+  hero.innerHTML='<div><div class="day22-moon">☾ ✦</div><div style="font:11px Arial,sans-serif;letter-spacing:3px;margin-top:7px">UNA AVENTURA BAJO LAS ESTRELLAS</div></div>';
+  const kicker=document.createElement("p");kicker.className="day22-kicker";kicker.textContent="DÍA 22 · UNA AVENTURA PARA TI";
+  const heading=document.createElement("h3");heading.className="day22-heading";heading.textContent="El misterio de las cuatro estrellas";
+  const intro=document.createElement("p");intro.className="day22-intro";intro.textContent="Cuatro estrellas han desaparecido del cielo. Para encontrarlas tendrás que resolver pequeños desafíos, observar con atención y poner a prueba tu ingenio. ¿Estás lista? ♡";
+  const progress=document.createElement("div");progress.className="day22-progress";progress.setAttribute("aria-label","Progreso de las cuatro estrellas");
+  const challenge=document.createElement("div");challenge.className="day22-challenge";
+  const finalCard=document.createElement("section");finalCard.className="day22-final";
+  finalCard.innerHTML='<div class="day22-final-stars">✦ ✦ ✦ ✦</div><h4>¡Lo lograste, honeybee!</h4><p>Mi pequeña honeybee:</p><p>¡Has encontrado todas las estrellas! Pero quiero que sepas algo: no necesitas resolver acertijos, superar pruebas ni encontrar estrellas para demostrar lo increíble que eres.</p><p>A veces, entre tantas cosas que hacemos y tantos días que pasan, olvidamos detenernos un ratito y apreciar lo bonito que es tener a alguien especial en nuestra vida.</p><p>Hoy quería dejarte un pequeño momento diferente, algo que pudieras disfrutar y que te sacara una sonrisita.</p><p>Gracias por ser parte de mis días, por tus ocurrencias, por tu manera de ver el mundo y por todos esos pequeños momentos que hacen que nuestra historia sea nuestra.</p><p class="day22-final-note">Con muchísimo cariño, para mi pequeña honeybee. ♡</p><div class="day22-date">24-12-Noche</div>';
+  const song=document.createElement("section");song.className="day22-song";
+  const songTitle=document.createElement("strong");songTitle.textContent="La canción del día 22 ♡";
+  const songArtist=document.createElement("span");songArtist.textContent="Una canción para acompañar esta aventura";
+  const songPlayer=document.createElement("iframe");songPlayer.id="day22SongFrame";
+  songPlayer.src="https://www.youtube.com/embed/AT-ojOx2jno?playsinline=1&rel=0";
+  songPlayer.title="Canción especial del día 22";songPlayer.loading="lazy";
+  songPlayer.referrerPolicy="strict-origin-when-cross-origin";
+  songPlayer.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  songPlayer.allowFullscreen=true;songPlayer.addEventListener("pointerdown",pauseBackgroundMusic,{once:true});
+  song.append(songTitle,songArtist,songPlayer);
+  let level=0,attempts=0;
+  function drawProgress(){
+    progress.innerHTML="";
+    for(let i=0;i<4;i++){const star=document.createElement("span");star.className="day22-star"+(i<level?" found":"");star.textContent=i<level?"★":"✦";progress.appendChild(star);}
+  }
+  function drawChallenge(){
+    challenge.innerHTML="";attempts=0;const data=challenges[level];
+    const label=document.createElement("span");label.className="day22-level";label.textContent="DESAFÍO "+(level+1)+" DE 4";
+    const title=document.createElement("h4");title.className="day22-challenge-title";title.textContent=data.title;
+    const question=document.createElement("p");question.className="day22-question";question.textContent=data.question;
+    challenge.append(label,title,question);
+    if(data.sequence){const sequence=document.createElement("div");sequence.className="day22-sequence";sequence.textContent=data.sequence;challenge.appendChild(sequence);}
+    const options=document.createElement("div");options.className="day22-options";
+    const feedback=document.createElement("p");feedback.className="day22-feedback";feedback.setAttribute("aria-live","polite");feedback.textContent="Elige tu respuesta. No hay prisa. ♡";
+    const hint=document.createElement("div");hint.className="day22-hint";hint.textContent="Pista: "+data.hint;
+    const success=document.createElement("div");success.className="day22-success";
+    const successTitle=document.createElement("strong");successTitle.textContent="✦ ¡Respuesta correcta! ✦";
+    const successText=document.createElement("p");successText.textContent=data.success;
+    const next=document.createElement("button");next.type="button";next.className="day22-next";next.textContent=level===3?"Ver el resultado ♡":"Continuar la aventura ♡";
+    next.addEventListener("click",()=>{level++;drawProgress();if(level<4){drawChallenge();}else{challenge.style.display="none";progress.style.display="none";intro.style.display="none";finalCard.classList.add("show");}});
+    success.append(successTitle,successText,next);
+    data.options.forEach((option,index)=>{
+      const button=document.createElement("button");button.type="button";button.className="day22-option";button.textContent=option;
+      button.addEventListener("click",()=>{
+        if(index===data.correct){options.querySelectorAll("button").forEach(b=>b.disabled=true);feedback.textContent="¡Muy bien! Has encontrado la respuesta. ♡";success.classList.add("show");}
+        else{attempts++;feedback.textContent="¡Uy, esa no era! Vuelve a intentarlo. No pasa nada. ♡";if(attempts>=2)hint.classList.add("show");}
+      });
+      options.appendChild(button);
+    });
+    challenge.append(options,feedback,hint,success);
+  }
+  drawProgress();drawChallenge();card.append(hero,kicker,heading,intro,progress,challenge,finalCard,song);container.appendChild(card);
+}
+
 function appendDay20Year(container){
   const card=document.createElement("section");
   card.className="day20-memory-card";
@@ -3027,7 +3133,7 @@ function appendDay19Hug(container){
 
 function openDay(day){
   const item=surprises[day-1];
-  if(item.type==="day17-secrets" || item.type==="day18-dreams" || item.type==="day20-year" || item.type==="day21-plans") pauseBackgroundMusic();
+  if(item.type==="day17-secrets" || item.type==="day18-dreams" || item.type==="day20-year" || item.type==="day21-plans" || item.type==="day22-treasure") pauseBackgroundMusic();
 
   document.getElementById("modalDate").textContent=`Día ${day} · Diciembre`;
   document.getElementById("modalTitle").textContent=item.title;
@@ -3037,7 +3143,7 @@ function openDay(day){
 
   if(item.type==="envelope"){
     appendEnvelope(content,item.text);
-  }else{
+  }else if(item.type!=="day22-treasure"){
     const p=document.createElement("p");
     p.textContent=item.text;
     content.appendChild(p);
@@ -3069,6 +3175,10 @@ function openDay(day){
 
   if(item.type==="day21-plans"){
     appendDay21Plans(content);
+  }
+
+  if(item.type==="day22-treasure"){
+    appendDay22Treasure(content);
   }
 
   if(item.type==="day9-question"){
