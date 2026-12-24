@@ -1569,6 +1569,77 @@ footer {
   .day21-send { transition:none; }
 }
 
+
+/* DÍA 23 · UNA NOCHE ANTES */
+.day23-wrap{
+  margin:20px 0 10px;padding:16px 14px;overflow:hidden;
+  border:1px solid #dfc9b8;border-radius:19px;
+  background:radial-gradient(circle at 50% 0%,#fffdf8 0,transparent 43%),
+    linear-gradient(155deg,#f8eee7,#f1e4df 58%,#f8f0e8);
+  box-shadow:0 7px 22px rgba(91,57,49,.10);color:#684b48;
+}
+.day23-hero{
+  min-height:150px;display:grid;place-items:center;position:relative;overflow:hidden;
+  margin-bottom:15px;border:1px solid #d8c4b7;border-radius:15px;
+  background:linear-gradient(145deg,#28263b,#554052 58%,#87616a);color:#fff3e5;text-align:center;
+}
+.day23-hero:before,.day23-hero:after{
+  content:"✦   ·    ✧      ·   ✦     ·    ✧";position:absolute;left:0;right:0;
+  color:#f7dfb9;letter-spacing:6px;font-size:12px;opacity:.8;
+}
+.day23-hero:before{top:14px}.day23-hero:after{bottom:13px}
+.day23-hero-icon{font-size:43px;line-height:1.3;text-shadow:0 0 20px #f5d8bd}
+.day23-hero-caption{font:10px Arial,sans-serif;letter-spacing:3px;margin-top:6px}
+.day23-kicker{margin:0 0 7px;text-align:center;color:#a17b70;font:10px Arial,sans-serif;letter-spacing:2px}
+.day23-heading{margin:0 0 8px;text-align:center;color:#79534c;font:25px Georgia,serif}
+.day23-subtitle{margin:0 auto 17px;max-width:390px;text-align:center;color:#98766d;font:italic 13px/1.7 Georgia,serif}
+.day23-letter{
+  padding:19px 16px;border:1px solid #e4d4c8;border-radius:15px;
+  background:rgba(255,252,247,.91);box-shadow:0 4px 13px #77584b0d;
+}
+.day23-letter h4{margin:0 0 13px;color:#865b50;font:21px Georgia,serif;text-align:center}
+.day23-letter p{margin:0 0 13px;color:#705650;font:14px/1.85 Georgia,serif;text-align:left}
+.day23-letter p:last-child{margin-bottom:0}
+.day23-signoff{margin-top:16px!important;text-align:right!important;color:#a17b70!important;font-style:italic!important}
+.day23-quote{
+  margin:15px 0;padding:15px 13px;border-left:3px solid #c69a82;border-radius:8px;
+  background:#f6ece5;color:#805b51;font:italic 16px/1.7 Georgia,serif;text-align:center;
+}
+.day23-countdown{
+  margin:17px 0 14px;padding:17px 12px;border:1px solid #d8c1b1;border-radius:15px;
+  background:linear-gradient(145deg,#30283b,#4c3948);color:#fff5e8;text-align:center;
+}
+.day23-countdown-label{margin:0 0 5px;color:#e7cdb7;font:10px Arial,sans-serif;letter-spacing:2px}
+.day23-countdown-title{margin:0 0 13px;color:#fff1df;font:22px Georgia,serif}
+.day23-clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.day23-timebox{padding:10px 4px 8px;border:1px solid #806575;border-radius:10px;background:#ffffff12}
+.day23-time{display:block;color:#fff8ee;font:26px Georgia,serif;font-variant-numeric:tabular-nums}
+.day23-unit{display:block;margin-top:4px;color:#e4c9b9;font:9px Arial,sans-serif;letter-spacing:1px}
+.day23-target{margin:12px 0 0;color:#e7cdb7;font:11px Arial,sans-serif;letter-spacing:1px}
+.day23-hints{margin:18px 0 0}
+.day23-hints-title{margin:0 0 5px;color:#80584e;text-align:center;font:22px Georgia,serif}
+.day23-hints-intro{margin:0 0 12px;color:#98766d;text-align:center;font:12px/1.6 Georgia,serif}
+.day23-hint{
+  width:100%;display:block;margin:8px 0;padding:13px 14px;border:1px solid #e1cfc2;border-radius:12px;
+  background:#fffaf5;color:#79584f;text-align:left;cursor:pointer;font:13px/1.6 Georgia,serif;
+  transition:transform .2s,border-color .2s,background .2s;
+}
+.day23-hint:hover{transform:translateY(-1px);border-color:#c49a83;background:#fffdf9}
+.day23-hint strong{display:block;margin-bottom:3px;color:#a17b70;font:10px Arial,sans-serif;letter-spacing:1.5px}
+.day23-hint span{display:none;margin-top:7px;color:#79584f}
+.day23-hint.open span{display:block;animation:day22Appear .35s ease both}
+.day23-closing{
+  margin:15px 0 0;padding:15px 12px;border:1px solid #e2d0c3;border-radius:13px;
+  background:#fffaf5;color:#805b51;text-align:center;font:italic 16px/1.7 Georgia,serif;
+}
+.day23-footer{margin:12px 0 0;color:#a17b70;text-align:center;font:10px Arial,sans-serif;letter-spacing:1px}
+@media(max-width:420px){
+  .day23-wrap{padding:12px 10px}.day23-letter{padding:16px 13px}
+  .day23-letter p{font-size:13px;line-height:1.8}
+  .day23-time{font-size:22px}.day23-unit{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){.day23-hint{transition:none}}
+
 </style>
 </head>
 
@@ -2181,8 +2252,9 @@ Con muchísimo cariño, para mi pequeña honeybee. ♡`,
     type:"day22-treasure"
   },
   {
-    title:"Casi Navidad",
-    text:"Ya casi es Navidad y quería recordarte lo importante que eres para mí. Ojalá hoy sientas calma, alegría y todo el cariño que quiero regalarte en estas fechas."
+    title:"Aunque hoy no estuve cerca de ti...",
+    text:"",
+    type:"day23-letter"
   },
   {
     title:"Feliz Navidad, mi amor",
@@ -3127,13 +3199,142 @@ function appendDay19Hug(container){
 }
 
 
+
+/* =================================
+   DÍA 23 · CARTA, PISTAS Y CUENTA REGRESIVA
+================================= */
+
+let day23CountdownInterval=null;
+
+function appendDay23(container){
+  if(day23CountdownInterval){
+    clearInterval(day23CountdownInterval);
+    day23CountdownInterval=null;
+  }
+
+  const wrap=document.createElement("section");
+  wrap.className="day23-wrap";
+
+  const hero=document.createElement("div");
+  hero.className="day23-hero";
+  hero.innerHTML='<div><div class="day23-hero-icon">❄︎ ✧</div><div class="day23-hero-caption">UNA NOCHE ANTES DE NAVIDAD</div></div>';
+
+  const kicker=document.createElement("p");
+  kicker.className="day23-kicker";
+  kicker.textContent="DÍA 23 · 24 DÍAS CONTIGO";
+
+  const heading=document.createElement("h3");
+  heading.className="day23-heading";
+  heading.textContent="Aunque hoy no estuve cerca de ti...";
+
+  const subtitle=document.createElement("p");
+  subtitle.className="day23-subtitle";
+  subtitle.textContent="Hay algo que quiero que sepas, mi pequeña honeybee.";
+
+  const letter=document.createElement("article");
+  letter.className="day23-letter";
+  letter.innerHTML=`
+    <h4>Para mi pequeña honeybee ♡</h4>
+    <p>Mi pequeña:</p>
+    <p>Hoy quiero tomarme un momento para hablarte con calma y desde el corazón. Sé que hoy no estuve tan presente como te habría gustado y que eso pudo hacerte sentir triste, sola o poco acompañada. También sé que no te gusta sentirme lejos, y no quiero minimizarlo ni hacer como si no hubiera pasado nada. Si mi ausencia te hizo sentir que no tenía tiempo para ti, lo lamento de verdad.</p>
+    <p>A veces me concentro tanto en hacer algo o en resolver lo que tengo delante que no me doy cuenta de cómo puede sentirse la otra persona mientras tanto. Hoy me pasó eso. Tenía cosas que hacer y, además, mi celular no estaba funcionando bien, pero entiendo que desde tu lado lo que se sintió fue que no podía estar contigo como normalmente lo estoy. No quiero usar esas circunstancias para quitarle importancia a lo que sentiste. Aunque yo no haya querido hacerte daño, eso no cambia que pudiste pasar un momento feo.</p>
+    <p>Quiero que sepas que me importa compartir contigo incluso las partes más sencillas de mi día: preguntarte cómo estás, escuchar lo que te pasó, contarte alguna tontería o simplemente conversar un ratito. Sé que para ti esos momentos significan mucho, y no quiero que tengas que estar insistiendo para sentir que te presto atención. Tampoco quiero que tengas que adivinar si estoy pensando en ti o si deseo hablar contigo.</p>
+    <p>No siempre voy a poder responder inmediatamente ni estar disponible a cada instante, porque también habrá momentos en los que tenga responsabilidades o cosas que resolver. Pero sí puedo aprender a comunicarme mejor: avisarte cuando vaya a estar ocupado, explicarte si no podré contestar y buscar un momento para volver a estar contigo de verdad, sin hacerte sentir que quedaste en segundo plano. Quiero que mis acciones te den más tranquilidad, no que mis silencios te hagan imaginar lo peor.</p>
+    <p>Y hay algo más que quiero reconocer: no basta con decirte que te quiero si después no cuido esos pequeños momentos en los que necesitas sentir mi compañía. Quiero demostrarte mi cariño también con atención, consideración y constancia. No quiero prometer que nunca volveré a equivocarme, porque sería poco sincero; prefiero comprometerme a escucharte cuando algo te duela, reconocerlo sin poner excusas y esforzarme por hacerlo mejor.</p>
+    <p>Me gusta ser parte de tus días y quiero que tú también puedas sentir que tienes un lugar en los míos. Quiero conocer cómo te fue, celebrar tus alegrías, acompañarte cuando algo te preocupe y compartir esas conversaciones que quizá no parecen importantes para nadie más, pero que para nosotros pueden significar muchísimo. No quiero que estar juntos sea solamente hablar cuando todo está bien; también quiero aprender a cuidarnos cuando el día se complica.</p>
+    <p>Perdóname por hoy, risitos. Gracias por decirme cuando algo te hace falta, incluso si a veces nos cuesta encontrar las palabras. Lo que sientes merece ser escuchado. Te quiero muchísimo y deseo que puedas sentirlo no solo cuando te escribo algo bonito, sino también en la manera en que te trato y en el tiempo que procuro compartir contigo.</p>
+    <p>Ojalá poco a poco podamos seguir construyendo una forma más bonita de acompañarnos: sin dar por sentado el tiempo del otro, hablando con sinceridad y cuidando esos detalles que hacen que uno se sienta querido. Yo también tengo cosas que aprender, y quiero hacerme responsable de ellas.</p>
+    <p class="day23-quote">«No quiero que tengas que acostumbrarte a mi ausencia; quiero aprender a cuidar mejor los momentos en los que sí puedo estar contigo». ♡</p>
+    <p class="day23-signoff">Con muchísimo cariño,<br>Angel ♡</p>
+  `;
+
+  const countdown=document.createElement("section");
+  countdown.className="day23-countdown";
+  countdown.innerHTML=`
+    <p class="day23-countdown-label">UNA PEQUEÑA CUENTA REGRESIVA</p>
+    <h4 class="day23-countdown-title">Nos acercamos a un momento especial ♡</h4>
+    <div class="day23-clock" aria-live="off">
+      <div class="day23-timebox"><span class="day23-time" data-unit="days">--</span><span class="day23-unit">DÍAS</span></div>
+      <div class="day23-timebox"><span class="day23-time" data-unit="hours">--</span><span class="day23-unit">HORAS</span></div>
+      <div class="day23-timebox"><span class="day23-time" data-unit="minutes">--</span><span class="day23-unit">MINUTOS</span></div>
+      <div class="day23-timebox"><span class="day23-time" data-unit="seconds">--</span><span class="day23-unit">SEGUNDOS</span></div>
+    </div>
+    <p class="day23-target">24 DE DICIEMBRE · 9:00 P. M.</p>
+  `;
+
+  const hints=document.createElement("section");
+  hints.className="day23-hints";
+  const hintsTitle=document.createElement("h4");
+  hintsTitle.className="day23-hints-title";
+  hintsTitle.textContent="Tres pequeñas pistas...";
+  const hintsIntro=document.createElement("p");
+  hintsIntro.className="day23-hints-intro";
+  hintsIntro.textContent="No te diré demasiado. Tendrás que descubrirlas poquito a poquito. 👀";
+  hints.append(hintsTitle,hintsIntro);
+
+  const hintData=[
+    ["PISTA 01","No todo lo bonito se puede expresar solamente con palabras.","A veces, un detalle puede decir mucho más de lo que cabe en un mensaje."],
+    ["PISTA 02","Hay cosas que se preparan pensando en una persona especial.","Cada pequeño detalle tiene detrás un poquito de dedicación y cariño."],
+    ["PISTA 03","Mañana será importante que estés atenta al reloj.","Cuando llegue el momento, entenderás por qué te pedí guardar un poquito de curiosidad."]
+  ];
+
+  hintData.forEach((data,index)=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="day23-hint";
+    button.innerHTML=`<strong>${data[0]} · TOCA PARA DESCUBRIR</strong>${data[1]}<span>${data[2]}</span>`;
+    button.addEventListener("click",()=>{
+      const isOpen=button.classList.toggle("open");
+      button.querySelector("strong").textContent=isOpen?data[0]+" · PISTA DESCUBIERTA":data[0]+" · TOCA PARA DESCUBRIR";
+    });
+    hints.appendChild(button);
+  });
+
+  const closing=document.createElement("div");
+  closing.className="day23-closing";
+  closing.textContent="Por hoy, hasta aquí puedo contarte, mi pequeña honeybee. Guarda un poquito de ilusión para mañana. No quiero adelantarte nada más... solo espero que cuando llegue el momento puedas sonreír. ♡";
+
+  const footer=document.createElement("p");
+  footer.className="day23-footer";
+  footer.textContent="CON CARIÑO, PARA MI PEQUEÑA HONEYBEE · DÍA 23";
+
+  wrap.append(hero,kicker,heading,subtitle,letter,countdown,hints,closing,footer);
+  container.appendChild(wrap);
+
+  // Instante fijo equivalente a las 21:00 del 24 de diciembre en Perú (UTC−5).
+  const target=new Date("2026-12-25T02:00:00Z");
+  const updateCountdown=()=>{
+    const now=new Date();
+    let diff=target.getTime()-now.getTime();
+    if(diff<=0){
+      countdown.querySelector(".day23-countdown-title").textContent="Llegó el momento... ♡";
+      countdown.querySelector(".day23-clock").innerHTML='<div style="grid-column:1/-1;padding:10px 4px;color:#fff4e8;font:16px Georgia,serif">Que esta noche te regale una sonrisa. ♡</div>';
+      countdown.querySelector(".day23-target").textContent="24 DE DICIEMBRE · 9:00 P. M.";
+      if(day23CountdownInterval){clearInterval(day23CountdownInterval);day23CountdownInterval=null;}
+      return;
+    }
+    const days=Math.floor(diff/86400000);diff%=86400000;
+    const hours=Math.floor(diff/3600000);diff%=3600000;
+    const minutes=Math.floor(diff/60000);diff%=60000;
+    const seconds=Math.floor(diff/1000);
+    const values={days,hours,minutes,seconds};
+    Object.entries(values).forEach(([unit,value])=>{
+      const node=countdown.querySelector(`[data-unit="${unit}"]`);
+      if(node)node.textContent=String(value).padStart(2,"0");
+    });
+  };
+  updateCountdown();
+  day23CountdownInterval=setInterval(updateCountdown,1000);
+}
+
+
 /* =================================
    ABRIR LOS DÍAS
 ================================= */
 
 function openDay(day){
   const item=surprises[day-1];
-  if(item.type==="day17-secrets" || item.type==="day18-dreams" || item.type==="day20-year" || item.type==="day21-plans" || item.type==="day22-treasure") pauseBackgroundMusic();
+  if(item.type==="day17-secrets" || item.type==="day18-dreams" || item.type==="day20-year" || item.type==="day21-plans" || item.type==="day22-treasure" || item.type==="day23-letter") pauseBackgroundMusic();
 
   document.getElementById("modalDate").textContent=`Día ${day} · Diciembre`;
   document.getElementById("modalTitle").textContent=item.title;
@@ -3143,7 +3344,7 @@ function openDay(day){
 
   if(item.type==="envelope"){
     appendEnvelope(content,item.text);
-  }else if(item.type!=="day22-treasure"){
+  }else if(item.type!=="day22-treasure" && item.type!=="day23-letter"){
     const p=document.createElement("p");
     p.textContent=item.text;
     content.appendChild(p);
@@ -3179,6 +3380,10 @@ function openDay(day){
 
   if(item.type==="day22-treasure"){
     appendDay22Treasure(content);
+  }
+
+  if(item.type==="day23-letter"){
+    appendDay23(content);
   }
 
   if(item.type==="day9-question"){
@@ -3236,6 +3441,7 @@ function openDay(day){
 ================================= */
 
 function closeModal(){
+  if(day23CountdownInterval){clearInterval(day23CountdownInterval);day23CountdownInterval=null;}
   stopDay17Music();
   document.getElementById("modal").classList.remove("show");
 }
