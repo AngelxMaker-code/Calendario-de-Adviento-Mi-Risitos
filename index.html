@@ -1640,6 +1640,51 @@ footer {
 }
 @media(prefers-reduced-motion:reduce){.day23-hint{transition:none}}
 
+
+/* DÍA 24 · EL ÚLTIMO DETALLE DE NAVIDAD */
+.day24-wrap{position:relative;margin:20px 0 10px;padding:15px 13px 17px;overflow:hidden;border:1px solid #d9c3a9;border-radius:20px;background:radial-gradient(circle at 50% 0%,#fffdf7 0,transparent 42%),linear-gradient(155deg,#f8eee5,#f2e2df 58%,#f8f0e7);box-shadow:0 8px 25px rgba(91,57,49,.12);color:#684b48}
+.day24-scene{position:relative;min-height:220px;display:grid;place-items:center;overflow:hidden;margin-bottom:17px;border:1px solid #d8c4b7;border-radius:16px;background:radial-gradient(circle at 50% 40%,#725466 0,#3e3449 55%,#24283b 100%);color:#fff5e8;text-align:center}
+.day24-scene:before,.day24-scene:after{position:absolute;left:0;right:0;color:#f8dfb6;letter-spacing:5px;font-size:12px;opacity:.85;animation:day24Twinkle 3s ease-in-out infinite}
+.day24-scene:before{content:"✦     ·       ✧       ·    ✦       ·       ✧";top:15px}
+.day24-scene:after{content:"✧       ·      ✦       ·       ✧      ·     ✦";bottom:13px;animation-direction:reverse}
+.day24-scene-inner{position:relative;z-index:1;padding:28px 10px 20px}
+.day24-date{margin:0 0 8px;color:#efd7b6;font:10px Arial,sans-serif;letter-spacing:3px}
+.day24-scene h3{margin:0;color:#fff5e8;font:clamp(25px,6vw,34px) Georgia,serif;font-weight:normal}
+.day24-scene p{margin:8px 0 0;color:#f1dfe0;font:italic 13px/1.6 Georgia,serif}
+.day24-gift{position:relative;width:170px;height:116px;margin:16px auto 0;filter:drop-shadow(0 8px 12px #17132177);animation:day24GiftFloat 3.5s ease-in-out infinite}
+.day24-box{position:absolute;left:20px;right:20px;bottom:0;height:76px;border:2px solid #e8c88e;border-radius:5px;background:linear-gradient(145deg,#a94e64,#743047)}
+.day24-lid{position:absolute;z-index:2;left:13px;right:13px;bottom:68px;height:20px;border:2px solid #e8c88e;border-radius:5px;background:linear-gradient(145deg,#d18a83,#a94e64)}
+.day24-ribbon-v{position:absolute;z-index:3;left:76px;bottom:0;width:17px;height:88px;background:#e8c88e}
+.day24-ribbon-h{position:absolute;z-index:3;left:20px;right:20px;bottom:31px;height:13px;background:#e8c88e}
+.day24-bow{position:absolute;z-index:4;left:62px;bottom:84px;width:46px;height:22px}
+.day24-bow:before,.day24-bow:after{content:"";position:absolute;top:0;width:24px;height:17px;border:3px solid #e8c88e;border-radius:80% 15% 80% 15%}
+.day24-bow:before{left:0;transform:rotate(22deg)}.day24-bow:after{right:0;transform:scaleX(-1) rotate(22deg)}
+.day24-gift-spark{position:absolute;color:#ffe7a8;text-shadow:0 0 10px #ffe7a8;animation:day24Twinkle 1.8s ease-in-out infinite}
+.day24-gift-spark.one{left:0;top:23px}.day24-gift-spark.two{right:0;top:4px;animation-delay:.6s}.day24-gift-spark.three{right:10px;bottom:15px;animation-delay:1s}
+@keyframes day24Twinkle{0%,100%{opacity:.45;transform:scale(.9)}50%{opacity:1;transform:scale(1.13)}}
+@keyframes day24GiftFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.day24-kicker{margin:0 0 7px;text-align:center;color:#a17b70;font:10px Arial,sans-serif;letter-spacing:2px}
+.day24-heading{margin:0 0 8px;text-align:center;color:#79534c;font:25px Georgia,serif;font-weight:normal}
+.day24-intro{max-width:400px;margin:0 auto 15px;text-align:center;color:#98766d;font:italic 13px/1.7 Georgia,serif}
+.day24-gift-note{margin:14px 0;padding:14px 13px;border:1px solid #e4d2c1;border-radius:14px;background:rgba(255,252,247,.78);text-align:center;color:#79584f;font:13px/1.7 Georgia,serif}
+.day24-gift-note strong{display:block;margin-bottom:5px;color:#8b5b57;font:17px Georgia,serif}
+.day24-open{display:block;width:min(270px,100%);margin:16px auto 8px;padding:13px 18px;border:1px solid #d5b77e;border-radius:28px;background:linear-gradient(145deg,#8d3c53,#64263b);color:#fff8ef;cursor:pointer;font:13px Arial,sans-serif;box-shadow:0 5px 14px #8b536022;transition:transform .2s,box-shadow .2s}
+.day24-open:hover{transform:translateY(-2px);box-shadow:0 8px 18px #8b536033}
+.day24-letter{display:none;margin:14px 0 0;padding:20px 17px;border:1px solid #e4d4c8;border-radius:15px;background:rgba(255,252,247,.96);box-shadow:0 5px 16px #77584b10;text-align:left}
+.day24-letter.show{display:block;animation:day24LetterIn .85s ease both}
+@keyframes day24LetterIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.day24-letter h4{margin:0 0 14px;text-align:center;color:#865b50;font:22px Georgia,serif}
+.day24-letter p{margin:0 0 13px;color:#705650;font:14px/1.85 Georgia,serif}
+.day24-letter .quote{margin:16px 0;padding:14px 12px;border-left:3px solid #c69a82;border-radius:8px;background:#f6ece5;color:#805b51;font:italic 16px/1.7 Georgia,serif;text-align:center}
+.day24-letter .signoff{margin:18px 0 0;text-align:right;color:#a17b70;font-style:italic}
+.day24-end{margin:16px 0 0;padding:17px 12px;border:1px solid #d8c1b1;border-radius:14px;background:linear-gradient(145deg,#30283b,#4c3948);color:#fff5e8;text-align:center}
+.day24-end .stars{margin:0 0 8px;color:#f2d6a0;font-size:22px;letter-spacing:7px}
+.day24-end strong{display:block;color:#fff1df;font:22px Georgia,serif;font-weight:normal}
+.day24-end p{margin:8px 0 0;color:#ead5cf;font:italic 13px/1.7 Georgia,serif}
+.day24-footer{margin:13px 0 0;color:#a17b70;text-align:center;font:10px Arial,sans-serif;letter-spacing:1px}
+@media(max-width:420px){.day24-wrap{padding:11px 9px}.day24-letter{padding:17px 13px}.day24-letter p{font-size:13px;line-height:1.8}}
+@media(prefers-reduced-motion:reduce){.day24-scene:before,.day24-scene:after,.day24-gift,.day24-gift-spark{animation:none}}
+
 </style>
 </head>
 
@@ -2257,8 +2302,9 @@ Con muchísimo cariño, para mi pequeña honeybee. ♡`,
     type:"day23-letter"
   },
   {
-    title:"Feliz Navidad, mi amor",
-    text:"Feliz Navidad, mi niña. ❤️\n\nLlegar al día 24 contigo me hace sentir muy agradecido. Gracias por formar parte de mi historia, por cada momento compartido y por hacer que mi vida sea más bonita.\n\nDeseo que la Navidad traiga paz a tu corazón y a tu familia, y que el nuevo año nos encuentre creciendo, cuidándonos y creando muchísimos recuerdos más. Te quiero muchísimo."
+    title:"Un pedacito de mí para ti ♡",
+    text:"",
+    type:"day24-special"
   }
 ];
 
@@ -3329,12 +3375,59 @@ function appendDay23(container){
 
 
 /* =================================
+   DÍA 24 · EL ÚLTIMO DETALLE DE NAVIDAD
+================================= */
+function appendDay24(container){
+  const wrap=document.createElement("section");wrap.className="day24-wrap";
+  const scene=document.createElement("div");scene.className="day24-scene";
+  scene.innerHTML=`<div class="day24-scene-inner">
+    <p class="day24-date">24 DE DICIEMBRE · NOCHEBUENA</p>
+    <h3>24 días contigo ♡</h3><p>Y todavía nos quedan muchas páginas por escribir...</p>
+    <div class="day24-gift" aria-hidden="true">
+      <span class="day24-gift-spark one">✧</span><span class="day24-gift-spark two">✦</span><span class="day24-gift-spark three">✧</span>
+      <div class="day24-box"></div><div class="day24-ribbon-v"></div><div class="day24-ribbon-h"></div><div class="day24-lid"></div><div class="day24-bow"></div>
+    </div></div>`;
+  const kicker=document.createElement("p");kicker.className="day24-kicker";kicker.textContent="EL ÚLTIMO DÍA DE NUESTRO CALENDARIO";
+  const heading=document.createElement("h3");heading.className="day24-heading";heading.textContent="Un pedacito de mí para ti ♡";
+  const intro=document.createElement("p");intro.className="day24-intro";intro.textContent="Mi pequeña honeybee, antes de que termine esta pequeña aventura, quiero contarte algo sobre el regalo que recibiste hoy.";
+  const giftNote=document.createElement("div");giftNote.className="day24-gift-note";
+  giftNote.innerHTML="<strong>¿Recuerdas tu cajita? ♡</strong>El conejito rosado, los chocolates, las lucecitas... Cada cosita fue elegida y preparada pensando en ti. Pero había algo más que quería entregarte y que no cabía dentro de la caja: todo el cariño que puse en cada detalle.";
+  const openButton=document.createElement("button");openButton.type="button";openButton.className="day24-open";openButton.textContent="Abrir mi última cartita ♡";openButton.setAttribute("aria-expanded","false");
+  const letter=document.createElement("article");letter.className="day24-letter";
+  letter.innerHTML=`
+    <h4>Para mi pequeña honeybee ♡</h4>
+    <p>Mi pequeña:</p>
+    <p>Llegamos al último día de nuestro calendario y, aunque durante estos 24 días intenté sorprenderte de diferentes maneras, quería que hoy fuera un poquito diferente. Quería que tuvieras algo que no solamente pudieras leer o escuchar, sino también algo que pudieras guardar, abrazar y recordar.</p>
+    <p>Por eso preparé aquella cajita para ti.</p>
+    <p>Quizá cuando la abriste viste un conejito, algunos chocolates y unas lucecitas, pero detrás de cada una de esas cositas había un poquito más de lo que podía explicarte en ese momento.</p>
+    <p>Elegí ese conejito porque quería regalarte algo que pudiera acompañarte, algo que pudieras abrazar cuando quisieras y que, de alguna manera, te recordara a mí. No puedo estar en todos los momentos ni acompañarte físicamente cada vez que lo necesites, pero quería que tuvieras un pequeño detalle que te hiciera sentir ese cariño.</p>
+    <p>También están los chocolates, porque quería que esta sorpresa tuviera un poquito de dulzura. Así como hay pequeños momentos que hacen que un día común se vuelva especial, quería que encontraras en esa cajita algo que te sacara una sonrisa.</p>
+    <p>Y las lucecitas... esas tienen un significado que me gusta mucho. Me recuerdan que incluso en los días más sencillos siempre podemos encontrar algo bonito que ilumine nuestro camino. Espero que, cuando las veas, recuerdes que hay alguien que desea verte feliz y que quiere seguir compartiendo contigo muchísimos momentos.</p>
+    <p>Pero, más allá de todo lo que había dentro de esa caja, lo que realmente quería entregarte era algo que no se puede envolver: el tiempo, la dedicación y el cariño que puse en cada detalle.</p>
+    <p>Estos 24 días fueron mi manera de crear algo especial para ti. Hubo canciones que me hicieron pensar en nosotros, recuerdos que quería volver a compartir, palabras que quizá no siempre digo en voz alta y sueños que todavía me gustaría cumplir contigo.</p>
+    <p>Y ahora que estamos en Navidad, quiero desearte algo más que una noche bonita y muchos regalos. Deseo que tengas tranquilidad, que puedas cumplir tus metas, que nunca pierdas esa curiosidad tan tuya y que siempre encuentres motivos para sonreír. También deseo que tu familia esté bien y que Dios los acompañe y cuide muchísimo.</p>
+    <p>Sé que nuestra historia no siempre será sencilla. Tendremos días ocupados, cambios, responsabilidades y momentos en los que necesitaremos comprendernos mejor. Pero quiero seguir aprendiendo a quererte de una manera que también se note en mis acciones. Quiero escucharte, cuidarte, respetarte y demostrarte que lo que tenemos merece dedicación.</p>
+    <p>No sé cuántas Navidades nos esperan ni qué sorpresas nos tendrá preparada la vida, pero sí sé que todavía hay muchísimos recuerdos que me gustaría construir contigo. Quiero conocer esos lugares que tanto sueñas visitar, escuchar todas esas historias que todavía tienes por contarme, descubrir nuevas canciones y seguir encontrando pequeñas razones para celebrar que compartimos nuestras vidas.</p>
+    <p>Y si algún día vuelves a encontrar esta carta, quiero que recuerdes que hubo una Navidad en la que preparé 24 días pensando en ti. Que quise convertir diciembre en algo diferente y que, al llegar el día 24, todavía me quedaban muchísimas cosas bonitas por decirte.</p>
+    <p>Gracias por ser parte de mi vida, Macarena.</p>
+    <p>Feliz Navidad, mi pequeña honeybee. Espero que te haya gustado cada detalle, pero sobre todo espero que hayas podido sentir todo el cariño que quise poner en él.</p>
+    <p class="quote">«Te regalé una cajita con algunas cositas, pero lo que realmente quería darte era un recuerdo que pudieras conservar incluso cuando esta Navidad ya haya terminado». ♡</p>
+    <p class="signoff">Con todo mi cariño,<br>Tu Angel. ♡</p>`;
+  const ending=document.createElement("div");ending.className="day24-end";
+  ending.innerHTML='<p class="stars">✦ ✧ ✦</p><strong>Y nuestra historia continúa...</strong><p>El calendario termina aquí, pero todavía tenemos muchísimas páginas por escribir. ♡</p><p>Feliz Navidad, mi pequeña honeybee.</p>';
+  const footer=document.createElement("p");footer.className="day24-footer";footer.textContent="CON CARIÑO, PARA MI PEQUEÑA HONEYBEE · DÍA 24";
+  openButton.addEventListener("click",()=>{const opened=letter.classList.toggle("show");openButton.textContent=opened?"Volver a cerrar mi cartita ♡":"Abrir mi última cartita ♡";openButton.setAttribute("aria-expanded",String(opened));if(opened)setTimeout(()=>letter.scrollIntoView({behavior:"smooth",block:"nearest"}),100);});
+  wrap.append(scene,kicker,heading,intro,giftNote,openButton,letter,ending,footer);container.appendChild(wrap);
+}
+
+
+/* =================================
    ABRIR LOS DÍAS
 ================================= */
 
 function openDay(day){
   const item=surprises[day-1];
-  if(item.type==="day17-secrets" || item.type==="day18-dreams" || item.type==="day20-year" || item.type==="day21-plans" || item.type==="day22-treasure" || item.type==="day23-letter") pauseBackgroundMusic();
+  if(item.type==="day17-secrets" || item.type==="day18-dreams" || item.type==="day20-year" || item.type==="day21-plans" || item.type==="day22-treasure" || item.type==="day23-letter" || item.type==="day24-special") pauseBackgroundMusic();
 
   document.getElementById("modalDate").textContent=`Día ${day} · Diciembre`;
   document.getElementById("modalTitle").textContent=item.title;
@@ -3344,7 +3437,7 @@ function openDay(day){
 
   if(item.type==="envelope"){
     appendEnvelope(content,item.text);
-  }else if(item.type!=="day22-treasure" && item.type!=="day23-letter"){
+  }else if(item.type!=="day22-treasure" && item.type!=="day23-letter" && item.type!=="day24-special"){
     const p=document.createElement("p");
     p.textContent=item.text;
     content.appendChild(p);
@@ -3384,6 +3477,10 @@ function openDay(day){
 
   if(item.type==="day23-letter"){
     appendDay23(content);
+  }
+
+  if(item.type==="day24-special"){
+    appendDay24(content);
   }
 
   if(item.type==="day9-question"){
